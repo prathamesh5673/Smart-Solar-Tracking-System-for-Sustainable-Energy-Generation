@@ -1,0 +1,5032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chasing the Sun — Learn how Smart Solar Tracking Systems maximize renewable energy generation by following the sun's path, boosting efficiency by up to 40%.">
+  <title>Chasing the Sun: Smart Solar Tracking for Sustainable Energy Generation</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- AOS (Animate On Scroll) Library -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- Embedded Stylesheet -->
+  <style>
+    /* ====================================================
+       SolarTrack — Smart Solar Tracking System EVS Project
+       Clean Green & Sustainable Theme with Light/Dark Support
+       ==================================================== */
+
+    /* ── Reset & Base ────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Palette — Light/Green Theme */
+      --bg-deep: #F0FDF4; 
+      --bg-dark: #E6F7ED; 
+      --bg-card: rgba(255, 255, 255, 0.85); /* Semi-transparent background */
+      --bg-card-solid: #FFFFFF;
+      --border: rgba(16, 185, 129, 0.15); 
+      --border-hover: rgba(16, 185, 129, 0.45);
+
+      --text-primary: #0F2D24; 
+      --text-secondary: #1E5140; 
+      --text-muted: #5C7A70; 
+
+      --amber-400: #FBBF24; 
+      --amber-500: #F59E0B;
+      --orange-500: #F97316;
+      --emerald-400: #10B981; 
+      --emerald-500: #059669;
+
+      --gradient-sun: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+      --gradient-sky: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      --gradient-earth: linear-gradient(135deg, #10B981 0%, #047857 100%);
+
+      /* Theme hooks (Light) */
+      --hero-overlay-1: rgba(240, 253, 244, 0.25);
+      --hero-overlay-2: rgba(240, 253, 244, 0.1);
+      --hero-overlay-3: rgba(240, 253, 244, 0.8);
+      --navbar-scrolled-bg: rgba(240, 253, 244, 0.85);
+      --nav-link-hover-bg: rgba(16, 185, 129, 0.08);
+      --nav-link-active-bg: rgba(16, 185, 129, 0.12);
+      --nav-link-active-color: var(--emerald-500);
+      --flow-line-middle: rgba(16, 185, 129, 0.4);
+      --canvas-bg-1: #F0FDF4;
+      --canvas-bg-2: #DCFCE7;
+      --chatbot-body-bg: rgba(255, 255, 255, 0.4);
+      --chatbot-message-bot-bg: #FFFFFF;
+      --chatbot-message-bot-border: var(--border);
+
+      /* Simulation params */
+      --ground-bg-1: #A7F3D0;
+      --ground-bg-2: #34D399;
+      --canvas-label-color: #0F2D24;
+      --canvas-pole-color: #64748B;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+      --max-w: 1200px;
+    }
+
+    body.dark-theme {
+      /* Palette — Premium Dark Theme */
+      --bg-deep: #070B14;
+      --bg-dark: #0A0F1C;
+      --bg-card: rgba(14, 20, 38, 0.7); /* Semi-transparent background */
+      --bg-card-solid: #0E1426;
+      --border: rgba(255, 255, 255, 0.07);
+      --border-hover: rgba(251, 191, 36, 0.3);
+
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+
+      --amber-400: #FBBF24;
+      --amber-500: #F59E0B;
+      --orange-500: #F97316;
+      --emerald-400: #34D399;
+      --emerald-500: #10B981;
+
+      --gradient-sun: linear-gradient(135deg, #FBBF24 0%, #F97316 100%);
+      --gradient-sky: linear-gradient(135deg, #818CF8 0%, #A78BFA 100%);
+      --gradient-earth: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+
+      /* Theme hooks (Dark) */
+      --hero-overlay-1: rgba(7, 11, 20, 0.4);
+      --hero-overlay-2: rgba(7, 11, 20, 0.2);
+      --hero-overlay-3: rgba(7, 11, 20, 0.85);
+      --navbar-scrolled-bg: rgba(7, 11, 20, 0.85);
+      --nav-link-hover-bg: rgba(255, 255, 255, 0.06);
+      --nav-link-active-bg: rgba(251, 191, 36, 0.1);
+      --nav-link-active-color: var(--amber-400);
+      --flow-line-middle: rgba(251, 191, 36, 0.3);
+      --canvas-bg-1: #0F172A;
+      --canvas-bg-2: #1E293B;
+      --chatbot-body-bg: rgba(14, 20, 38, 0.5);
+      --chatbot-message-bot-bg: #0E1426;
+      --chatbot-message-bot-border: var(--border);
+
+      /* Simulation params */
+      --ground-bg-1: #1a3320;
+      --ground-bg-2: #0d1a10;
+      --canvas-label-color: #F1F5F9;
+      --canvas-pole-color: #818CF8;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s;
+    }
+
+    /* Fixed Background elements passing behind text sections */
+    .section,
+    .navbar,
+    .footer {
+      position: relative;
+      z-index: 2; /* Ensures cards/text sit above background elements */
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .gradient-text {
+      background: var(--gradient-earth);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px) saturate(1.3);
+      -webkit-backdrop-filter: blur(12px) saturate(1.3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 30px -10px rgba(15, 45, 36, 0.05);
+    }
+
+
+    /* ── Animations ────────────────────────────────── */
+    @keyframes sunGlowPulse {
+      0% {
+        filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.4));
+        transform: scale(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.85));
+        transform: scale(1.05);
+      }
+      100% {
+        filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.4));
+        transform: scale(1);
+      }
+    }
+
+    .glowing-sun {
+      animation: sunGlowPulse 3s ease-in-out infinite;
+    }
+
+    /* CSS Hover Tilt 15 Degrees & Scale */
+    .hover-tilt {
+      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s;
+    }
+
+    .hover-tilt:hover {
+      transform: scale(1.06) rotate(15deg);
+      box-shadow: 0 25px 50px -15px rgba(15, 45, 36, 0.2);
+    }
+
+    /* ── Navigation ────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 99999 !important;
+      padding: 16px 0;
+      transition: all 0.4s var(--ease-smooth);
+    }
+
+    .navbar.scrolled {
+      padding: 10px 0;
+      background: var(--navbar-scrolled-bg);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 20px -10px rgba(15, 45, 36, 0.05);
+    }
+
+    .nav-container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: opacity 0.2s;
+    }
+
+    .nav-logo-icon {
+      width: 32px;
+      height: 32px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 4px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 99px;
+      transition: all 0.25s var(--ease-smooth);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: var(--nav-link-hover-bg);
+    }
+
+    .nav-link.active {
+      color: var(--nav-link-active-color);
+      background: var(--nav-link-active-bg);
+      font-weight: 600;
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle-btn {
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.3s var(--ease-smooth);
+    }
+
+    .theme-toggle-btn:hover {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle-btn:active {
+      transform: translateY(0);
+    }
+
+    .theme-toggle-btn .sun-icon {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .theme-toggle-btn .moon-icon {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    body.dark-theme .theme-toggle-btn .sun-icon { display: none; }
+    body.dark-theme .theme-toggle-btn .moon-icon { display: flex; }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .nav-toggle span {
+      width: 22px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── Hero Section ──────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      filter: brightness(0.65) saturate(1.1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, var(--hero-overlay-1) 0%, var(--hero-overlay-2) 40%, var(--hero-overlay-3) 85%, var(--bg-deep) 100%),
+        radial-gradient(ellipse at 30% 50%, var(--flow-line-middle), transparent 60%);
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--emerald-400);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particleFloat 8s linear infinite;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+      padding: 0 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: var(--emerald-500);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--emerald-500);
+      font-weight: 700;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-smooth);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--gradient-earth);
+      color: #fff;
+      box-shadow: 0 4px 24px -4px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 32px -4px rgba(16, 185, 129, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: var(--border-hover);
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      background: var(--gradient-earth);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-stat-unit {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--emerald-500);
+    }
+
+    .hero-stat-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .hero-stat-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(16, 185, 129, 0.2);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+
+    .scroll-arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 2px solid var(--text-muted);
+      border-bottom: 2px solid var(--text-muted);
+      transform: rotate(45deg);
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── Sections (Shared) ──────────────────────────── */
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: var(--emerald-500);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── Introduction ──────────────────────────────── */
+    .intro {
+      padding: 80px 0 40px;
+    }
+
+    .intro-card {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .intro-text {
+      font-size: 1.1rem;
+      line-height: 1.85;
+      color: var(--text-secondary);
+    }
+
+    /* ── How It Works ──────────────────────────────── */
+    .mechanism-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .mechanism-card {
+      padding: 36px 28px 28px;
+      text-align: center;
+      transition: all 0.35s var(--ease-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mechanism-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.35s;
+      background: radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
+    }
+
+    .mechanism-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 40px -15px rgba(15, 45, 36, 0.08);
+    }
+
+    .mechanism-card:hover::before { opacity: 1; }
+
+    .mechanism-icon-wrap {
+      margin-bottom: 24px;
+    }
+
+    .mechanism-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      transition: all 0.35s var(--ease-smooth);
+    }
+
+    .mechanism-card:hover .mechanism-icon {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 30px -8px rgba(16, 185, 129, 0.2);
+    }
+
+    .mechanism-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .mechanism-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .mechanism-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--emerald-500);
+      border: 1px solid var(--border);
+    }
+
+    .flow-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      flex-wrap: wrap;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .flow-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--dot-color);
+      box-shadow: 0 0 12px var(--dot-color);
+    }
+
+    .flow-line {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--border), var(--flow-line-middle), var(--border));
+      margin: 0 12px;
+    }
+
+    /* ── Simulation ────────────────────────────────── */
+    .sim-wrapper {
+      padding: 32px;
+      overflow: hidden;
+    }
+
+    #sim-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+      background: linear-gradient(180deg, var(--canvas-bg-1) 0%, var(--canvas-bg-2) 100%);
+      cursor: grab;
+    }
+
+    #sim-canvas:active { cursor: grabbing; }
+
+    .sim-controls {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .sim-control-group {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .sim-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sim-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      border-radius: 99px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .sim-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gradient-sun);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+    }
+
+    .sim-time-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .sim-stats {
+      display: flex;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .sim-stat {
+      text-align: center;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid var(--border);
+      min-width: 110px;
+    }
+
+    .sim-stat-highlight {
+      border-color: rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    .sim-stat-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .sim-stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .sim-stat-value small { font-size: 0.8rem; }
+    .sim-gain { color: var(--emerald-500); }
+
+    /* ── Types of Trackers ─────────────────────────── */
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .type-card {
+      overflow: hidden;
+      transition: all 0.35s var(--ease-smooth);
+    }
+
+    .type-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px -15px rgba(15, 45, 36, 0.08);
+      border-color: var(--border-hover);
+    }
+
+    .type-card-featured {
+      border-color: rgba(16, 185, 129, 0.3);
+      box-shadow: 0 10px 40px -15px rgba(16, 185, 129, 0.1);
+    }
+
+    .type-header {
+      padding: 24px 24px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .type-fixed { background: linear-gradient(135deg, rgba(92, 122, 112, 0.08) 0%, transparent 100%); }
+    .type-single { background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, transparent 100%); }
+    .type-dual { background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, transparent 100%); }
+
+    .type-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(92, 122, 112, 0.15);
+      color: var(--text-muted);
+    }
+
+    .type-badge-primary {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald-500);
+    }
+
+    .type-badge-accent {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--amber-500);
+    }
+
+    .type-visual {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .type-svg {
+      width: 120px;
+      height: 80px;
+    }
+
+    .type-body { padding: 24px; }
+    .type-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--text-primary); }
+    .type-movement { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.5; }
+    .type-efficiency { margin-bottom: 16px; }
+    .type-efficiency-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; }
+    .type-bar-track { height: 6px; background: rgba(16, 185, 129, 0.08); border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+    .type-bar { height: 100%; width: 0; border-radius: 99px; background: var(--bar-color); transition: width 1.2s var(--ease-smooth); }
+    
+    .reveal.visible .type-bar,
+    [data-aos].aos-animate .type-bar { width: var(--bar-width); }
+
+    .type-efficiency-val { font-size: 0.82rem; font-weight: 700; color: var(--text-primary); }
+    .type-use { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.55; }
+
+    /* Comparison Table */
+    .comparison-table-wrap {
+      padding: 32px;
+      overflow: hidden;
+    }
+
+    .table-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 20px; color: var(--text-primary); }
+    .table-scroll { overflow-x: auto; }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .comparison-table thead { border-bottom: 2px solid var(--border); }
+    .comparison-table th { text-align: left; padding: 14px 16px; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; color: var(--text-muted); }
+    .comparison-table td { padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary); line-height: 1.5; }
+    .comparison-table td strong { color: var(--text-primary); }
+    .comparison-table tbody tr { transition: background 0.2s; }
+    .comparison-table tbody tr:hover { background: rgba(16, 185, 129, 0.04); }
+
+    .table-badge { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 600; }
+    .table-badge-neutral { background: rgba(92, 122, 112, 0.15); color: var(--text-muted); }
+    .table-badge-primary { background: rgba(16, 185, 129, 0.15); color: var(--emerald-500); }
+    .table-badge-accent { background: rgba(245, 158, 11, 0.15); color: var(--amber-500); }
+
+    /* ── Environmental Impact ───────────────────────── */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .impact-card {
+      padding: 36px 28px;
+      text-align: center;
+      transition: all 0.35s var(--ease-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .impact-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-earth);
+      transform: scaleX(0);
+      transition: transform 0.4s var(--ease-smooth);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+
+    .impact-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 40px -15px rgba(15, 45, 36, 0.08);
+    }
+
+    .impact-card:hover::before { transform: scaleX(1); }
+    .impact-emoji { font-size: 2.8rem; display: block; margin-bottom: 20px; }
+    .impact-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
+    .impact-desc { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 24px; }
+    .impact-metric { padding: 16px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.1); }
+    
+    .impact-metric-val {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: var(--gradient-earth);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .impact-metric-label { font-size: 0.78rem; color: var(--text-muted); }
+
+    .conclusion-card {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .conclusion-icon { font-size: 3.5rem; margin-bottom: 20px; }
+    .conclusion-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; color: var(--text-primary); }
+    .conclusion-text { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 32px; }
+
+    .conclusion-quote {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      justify-content: center;
+      padding: 20px 32px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.1);
+    }
+
+    .conclusion-quote span { font-size: 2.5rem; font-weight: 900; color: var(--emerald-500); opacity: 0.4; line-height: 1; }
+    .conclusion-quote p { font-size: 1rem; color: var(--text-secondary); font-style: italic; line-height: 1.6; padding-top: 8px; }
+
+    /* ── Agrivoltaics Section ───────────────────────── */
+    .agri-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .agri-content-card { padding: 40px; }
+    .agri-subtitle { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; color: var(--text-primary); }
+    .agri-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
+    .agri-benefits { display: flex; flex-direction: column; gap: 20px; margin-top: 24px; }
+    .agri-benefit { display: flex; gap: 16px; align-items: flex-start; }
+    .benefit-icon { font-size: 1.8rem; line-height: 1; }
+    .agri-benefit h4 { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+    .agri-benefit p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; }
+
+    .agri-image-card {
+      padding: 12px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .agri-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      min-height: 380px;
+      max-height: 500px;
+    }
+
+    /* ── Footer ────────────────────────────────────── */
+    .footer {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      background: var(--bg-dark);
+    }
+
+    .footer-content { text-align: center; }
+    .footer-brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+    .footer-text { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 20px; }
+    .footer-divider { width: 60px; height: 2px; background: var(--gradient-earth); margin: 0 auto 20px; border-radius: 99px; }
+    .footer-copy { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ── Chatbot Widget ────────────────────────────── */
+    /* ── Advanced SolarBot Chatbot Widget ─────────────── */
+    .chatbot-container {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+    }
+
+    .chatbot-toggle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #fff;
+      border: 2.5px solid rgba(16, 185, 129, 0.5);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 35px rgba(16, 185, 129, 0.35), 0 0 20px rgba(56, 189, 248, 0.25);
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      padding: 0;
+    }
+
+    .chatbot-toggle:hover {
+      transform: scale(1.12) translateY(-4px);
+      border-color: #10B981;
+      box-shadow: 0 16px 45px rgba(16, 185, 129, 0.5), 0 0 30px rgba(56, 189, 248, 0.4);
+    }
+
+    .chatbot-toggle-icon { width: 26px; height: 26px; }
+
+    .chatbot-pulse {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px dashed #10B981;
+      animation: chatbotRotatePulse 12s linear infinite;
+      pointer-events: none;
+      transition: all 0.4s ease;
+    }
+
+    @keyframes chatbotRotatePulse { to { transform: rotate(360deg); } }
+
+    /* ── Dynamic Glow & State Rings ──────────────────── */
+    .chatbot-container.state-idle .chatbot-pulse {
+      border-color: #10B981;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+    }
+    .chatbot-container.state-idle .chatbot-toggle {
+      border-color: rgba(16, 185, 129, 0.6);
+      box-shadow: 0 10px 35px rgba(16, 185, 129, 0.35), 0 0 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .chatbot-container.state-processing .chatbot-pulse {
+      border-color: #F59E0B;
+      animation: chatbotRotatePulse 3s linear infinite;
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.7);
+    }
+    .chatbot-container.state-processing .chatbot-toggle {
+      border-color: #F59E0B;
+      box-shadow: 0 10px 35px rgba(245, 158, 11, 0.5), 0 0 30px rgba(245, 158, 11, 0.6);
+    }
+
+    .chatbot-container.state-speaking .chatbot-pulse {
+      border-color: #38BDF8;
+      animation: chatbotRotatePulse 4s linear infinite;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.7);
+    }
+    .chatbot-container.state-speaking .chatbot-toggle {
+      border-color: #38BDF8;
+      box-shadow: 0 10px 35px rgba(56, 189, 248, 0.5), 0 0 30px rgba(56, 189, 248, 0.6);
+    }
+
+    /* ── Proactive Nudge & Speech Bubble ─────────────── */
+    .chatbot-nudge {
+      position: absolute;
+      right: 92px;
+      bottom: 14px;
+      background: var(--bg-card-solid, #ffffff);
+      color: var(--text-primary, #0F2D24);
+      padding: 10px 14px 10px 18px;
+      border-radius: 24px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 12px 32px rgba(15, 45, 36, 0.18), 0 0 20px rgba(16, 185, 129, 0.15);
+      border: 1.5px solid var(--border, rgba(16, 185, 129, 0.35));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateX(20px) scale(0.9);
+      pointer-events: none;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 999;
+      user-select: none;
+    }
+
+    .chatbot-nudge.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+      animation: nudgeBounce 4s ease-in-out infinite;
+    }
+
+    @keyframes nudgeBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .nudge-text {
+      display: inline-block;
+    }
+
+    .nudge-close {
+      background: rgba(0, 0, 0, 0.06);
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nudge-close:hover {
+      background: rgba(239, 68, 68, 0.15);
+      color: #EF4444;
+    }
+
+    body.dark-theme .chatbot-toggle {
+      background: rgba(15, 23, 42, 0.92);
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(56, 189, 248, 0.3);
+    }
+
+    body.dark-theme .chatbot-nudge {
+      background: #1E293B;
+      color: #F1F5F9;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    body.dark-theme .nudge-close {
+      background: rgba(255, 255, 255, 0.1);
+      color: #94A3B8;
+    }
+
+    /* ── Fluid Chat Window & Morphing Transition ─────── */
+    .chatbot-window {
+      position: absolute;
+      bottom: 92px;
+      right: 0;
+      width: 380px;
+      height: 530px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px -10px rgba(15, 45, 36, 0.25), 0 0 30px rgba(16, 185, 129, 0.15);
+      border-radius: 24px;
+      transform: scale(0.2) translateY(50px) translateX(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: bottom right;
+      border: 1.5px solid var(--border, rgba(16, 185, 129, 0.3));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .chatbot-window.open {
+      transform: scale(1) translateY(0) translateX(0);
+      opacity: 1;
+      pointer-events: all;
+      border-radius: 20px;
+    }
+
+    .chatbot-header {
+      padding: 16px 20px;
+      background: var(--gradient-earth);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+
+    .chatbot-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .chatbot-info h3 { font-size: 0.95rem; font-weight: 700; margin: 0; }
+    .chatbot-info span { font-size: 0.72rem; opacity: 0.85; display: block; }
+
+    .chatbot-header-actions {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chatbot-settings-toggle { background: none; border: none; color: #fff; font-size: 1.1rem; cursor: pointer; opacity: 0.8; transition: all 0.2s; padding: 4px; }
+    .chatbot-settings-toggle:hover { opacity: 1; transform: rotate(45deg); }
+
+    .chatbot-close { background: none; border: none; color: #fff; font-size: 1.6rem; font-weight: 300; cursor: pointer; opacity: 0.8; transition: all 0.2s; padding: 4px; line-height: 1; }
+    .chatbot-close:hover { opacity: 1; transform: scale(1.15); }
+
+    .chatbot-settings-panel {
+      padding: 12px 16px;
+      background: var(--bg-card-solid);
+      border-bottom: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      animation: settingsSlideDown 0.3s var(--ease-smooth);
+    }
+
+    .chatbot-settings-panel.open { display: flex; }
+
+    @keyframes settingsSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Quick Reply Chips ───────────────────────────── */
+    .chatbot-quick-replies {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 14px;
+      background: var(--bg-deep, rgba(240, 253, 244, 0.6));
+      border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.06));
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex-shrink: 0;
+    }
+    .chatbot-quick-replies::-webkit-scrollbar { display: none; }
+
+    .quick-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--bg-card-solid, #ffffff);
+      border: 1px solid var(--border, rgba(16, 185, 129, 0.25));
+      border-radius: 16px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-primary, #0F2D24);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      user-select: none;
+    }
+
+    .quick-chip:hover {
+      background: #10B981;
+      color: #fff;
+      border-color: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25);
+    }
+
+    body.dark-theme .chatbot-quick-replies {
+      background: rgba(15, 23, 42, 0.7);
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+    body.dark-theme .quick-chip {
+      background: #1E293B;
+      color: #F1F5F9;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    body.dark-theme .quick-chip:hover {
+      background: #10B981;
+      color: #fff;
+    }
+
+    .chatbot-body {
+      flex: 1;
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--chatbot-body-bg);
+    }
+
+    .chat-message {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      word-wrap: break-word;
+      animation: messageSlideIn 0.3s ease-out;
+    }
+
+    @keyframes messageSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Animated Typing Indicator (Bouncing Dots) ───── */
+    .typing-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 12px 18px;
+      background: var(--chatbot-message-bot-bg, #FFFFFF);
+      border: 1px solid var(--chatbot-message-bot-border, rgba(0,0,0,0.08));
+      border-radius: 16px 16px 16px 4px;
+      width: fit-content;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin-top: 4px;
+    }
+
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      animation: typingBounce 1.4s ease-in-out infinite;
+    }
+    .typing-dot:nth-child(1) { animation-delay: 0s; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-7px); opacity: 1; background: #F59E0B; }
+    }
+    
+    .settings-input-wrapper { display: flex; gap: 8px; }
+    .settings-input-wrapper input { flex: 1; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 12px; font-family: inherit; font-size: 0.82rem; outline: none; background: var(--bg-deep); color: var(--text-primary); }
+    .settings-input-wrapper input:focus { border-color: var(--emerald-400); background: #fff; }
+
+    .settings-input-wrapper button {
+      background: var(--gradient-earth);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .settings-help-text { font-size: 0.68rem; color: var(--text-muted); line-height: 1.3; text-align: left; }
+
+    .chatbot-body {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--chatbot-body-bg);
+    }
+
+    .chat-message {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      animation: chatMsgIn 0.3s var(--ease-spring) both;
+    }
+
+    @keyframes chatMsgIn { from { opacity: 0; transform: translateY(10px); } }
+
+    .bot-message {
+      align-self: flex-start;
+      background: var(--chatbot-message-bot-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--chatbot-message-bot-border);
+      border-top-left-radius: 4px;
+    }
+
+    .bot-message strong { color: var(--emerald-500); }
+
+    .user-message {
+      align-self: flex-end;
+      background: var(--gradient-earth);
+      color: #fff;
+      border-top-right-radius: 4px;
+      box-shadow: 0 4px 15px -4px rgba(16, 185, 129, 0.3);
+    }
+
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 12px 16px;
+      background: var(--chatbot-message-bot-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      border-top-left-radius: 4px;
+      align-self: flex-start;
+      width: fit-content;
+      margin-bottom: 4px;
+    }
+
+    .typing-dot { width: 6px; height: 6px; background: var(--text-muted); border-radius: 50%; animation: typingBounce 1.4s infinite ease-in-out both; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+
+    .chatbot-input-area {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .chatbot-input-area input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+    }
+
+    .chatbot-input-area input:focus { border-color: var(--emerald-400); background: #FFFFFF; }
+
+    .chatbot-send-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gradient-earth);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chatbot-send-btn svg { width: 16px; height: 16px; transform: translate(1px, -0.5px); }
+
+    /* ── Responsive ────────────────────────────────── */
+    @media (max-width: 900px) {
+      .mechanism-grid,
+      .types-grid,
+      .impact-grid,
+      .agri-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .agri-image-card { height: auto; }
+      .sim-controls { flex-direction: column; gap: 24px; }
+      .sim-stats { width: 100%; justify-content: center; }
+      
+      .flow-visual { flex-direction: column; gap: 12px; }
+      .flow-line { width: 2px; height: 24px; margin: 0; background: linear-gradient(180deg, var(--border), var(--flow-line-middle), var(--border)); }
+      
+      .hero-stats { gap: 20px; }
+      .hero-stat-num { font-size: 1.6rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: rgba(240, 253, 244, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        gap: 4px;
+        box-shadow: 0 10px 20px -10px rgba(15, 45, 36, 0.1);
+      }
+      
+      body.dark-theme .nav-links {
+        background: rgba(7, 11, 20, 0.95);
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+      .nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+      .nav-toggle.open span:nth-child(2) { opacity: 0; }
+      .nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+      .hero-stats { flex-direction: column; gap: 16px; }
+      .hero-stat-divider { width: 40px; height: 1px; }
+
+      .intro-card, .conclusion-card, .agri-content-card { padding: 32px 24px; }
+      .sim-wrapper, .comparison-table-wrap { padding: 20px; }
+      
+      .chatbot-window { width: calc(100vw - 40px); right: -10px; height: 400px; }
+    }
+
+    @media (max-width: 480px) {
+      .sim-stats { flex-direction: column; gap: 12px; }
+      .sim-stat { width: 100%; }
+    }
+
+    /* ── Interactive Components Section ── */
+    .components-section {
+      position: relative;
+      background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-dark) 100%);
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .components-wrapper {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 992px) {
+      .components-wrapper {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    .component-diagram-card {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .component-details-card {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 420px;
+      transition: all 0.3s var(--ease-smooth);
+    }
+
+    @media (max-width: 576px) {
+      .component-diagram-card, .component-details-card {
+        padding: 20px;
+      }
+      .component-details-card {
+        min-height: auto;
+      }
+    }
+
+    /* SVG Interactivity */
+    .solar-system-svg {
+      width: 100%;
+      height: auto;
+      max-width: 550px;
+      display: block;
+      perspective: 1000px; /* Enable 3D perspective */
+      transform-style: preserve-3d;
+    }
+
+    .interactive-part {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .interactive-part .part-shape {
+      transition: transform 0.4s var(--ease-spring), filter 0.4s var(--ease-smooth), opacity 0.4s var(--ease-smooth);
+    }
+
+    #comp-panel, #comp-ldr {
+      transform-origin: 275px 80px; /* Center of the panel pivot */
+      transition: transform 0.6s var(--ease-spring), filter 0.6s var(--ease-smooth), opacity 0.4s var(--ease-smooth);
+      transform-style: preserve-3d;
+    }
+
+    /* 3D hover effects on Solar Panel & LDR group synced */
+    #comp-panel:hover, #comp-ldr:hover,
+    .solar-system-svg:has(#comp-panel:hover) #comp-ldr,
+    .solar-system-svg:has(#comp-ldr:hover) #comp-panel {
+      transform: rotateX(12deg) rotateY(-8deg) translateZ(8px);
+    }
+
+    /* Active Highlight State */
+    .interactive-part.active .part-shape {
+      filter: brightness(1.2) drop-shadow(0 0 15px rgba(16, 185, 129, 0.5));
+      stroke: var(--emerald-400);
+      stroke-width: 2.5px;
+    }
+
+    #comp-panel.active, #comp-ldr.active,
+    .solar-system-svg:has(#comp-panel.active) #comp-ldr,
+    .solar-system-svg:has(#comp-ldr.active) #comp-panel {
+      transform: rotateX(12deg) rotateY(-8deg) translateZ(10px);
+    }
+
+    body.dark-theme .interactive-part.active .part-shape {
+      filter: brightness(1.25) drop-shadow(0 0 15px rgba(251, 191, 36, 0.6));
+      stroke: var(--amber-400);
+      stroke-width: 2.5px;
+    }
+
+    /* Dim rest of the system when one is highlighted */
+    .solar-system-svg.has-active .interactive-part:not(.active) {
+      opacity: 0.35;
+    }
+
+    /* SVG Label Pills styling */
+    .label-pill {
+      transition: fill 0.3s var(--ease-smooth), stroke 0.3s var(--ease-smooth), filter 0.3s var(--ease-smooth);
+    }
+
+    .svg-label-trigger:hover .label-pill {
+      fill: var(--bg-card);
+      stroke: var(--emerald-500);
+      filter: drop-shadow(0 4px 8px rgba(16, 185, 129, 0.15));
+    }
+
+    body.dark-theme .svg-label-trigger:hover .label-pill {
+      stroke: var(--amber-400);
+      filter: drop-shadow(0 4px 8px rgba(251, 191, 36, 0.25));
+    }
+
+    .svg-label-trigger.active .label-pill {
+      fill: var(--bg-card-solid);
+      stroke: var(--emerald-500);
+      stroke-width: 1.5;
+    }
+
+    body.dark-theme .svg-label-trigger.active .label-pill {
+      stroke: var(--amber-400);
+      stroke-width: 1.5;
+    }
+
+    /* Signal flow dashed paths */
+    @keyframes signalDash {
+      to {
+        stroke-dashoffset: -20;
+      }
+    }
+
+    .signal-path {
+      transition: opacity 0.4s var(--ease-smooth);
+    }
+
+    .solar-system-svg.has-active .signal-path.active-signal {
+      opacity: 1;
+      animation: signalDash 1.2s linear infinite;
+    }
+
+    /* Info card transitions */
+    .details-content-wrapper {
+      animation: detailsFadeIn 0.45s var(--ease-smooth) forwards;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @keyframes detailsFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .details-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .details-title-wrap h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .details-title-wrap .details-subtitle {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--emerald-500);
+    }
+
+    body.dark-theme .details-title-wrap .details-subtitle {
+      color: var(--amber-400);
+    }
+
+    .details-close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .details-close-btn:hover {
+      background: var(--nav-link-hover-bg);
+      color: var(--text-primary);
+    }
+
+    .details-body {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .details-section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .details-section-body {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .details-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: 20px;
+    }
+
+    .flow-chart-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .flow-chart {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .flow-node {
+      flex: 1;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 4px;
+      background: var(--nav-link-hover-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      transition: all 0.3s var(--ease-smooth);
+    }
+
+    @media (max-width: 480px) {
+      .flow-node {
+        font-size: 0.6rem;
+        padding: 6px 2px;
+      }
+    }
+
+    .flow-node.active-node {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: var(--emerald-500);
+      color: var(--text-primary);
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.05);
+    }
+
+    body.dark-theme .flow-node.active-node {
+      background: rgba(251, 191, 36, 0.1);
+      border-color: var(--amber-400);
+    }
+
+    .flow-arrow {
+      color: var(--text-muted);
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+
+    /* ── Calculator Section ── */
+    .calculator-card {
+      margin-top: 40px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .calculator-card {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 24px 20px;
+      }
+    }
+
+    .calc-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .calc-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .calc-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .calc-value-badge {
+      padding: 4px 10px;
+      background: var(--nav-link-hover-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--emerald-500);
+    }
+
+    body.dark-theme .calc-value-badge {
+      color: var(--amber-400);
+    }
+
+    .calc-range {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border);
+      outline: none;
+      transition: background 0.3s;
+    }
+
+    .calc-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--emerald-500);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s;
+      border: 2px solid var(--bg-card-solid);
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+    }
+
+    body.dark-theme .calc-range::-webkit-slider-thumb {
+      background: var(--amber-400);
+      box-shadow: 0 2px 6px rgba(251, 191, 36, 0.4);
+    }
+
+    .calc-range::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .calc-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--nav-link-hover-bg);
+      padding: 4px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+    }
+
+    .calc-tab-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-smooth);
+    }
+
+    .calc-tab-btn.active {
+      background: var(--bg-card-solid);
+      color: var(--emerald-500);
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    body.dark-theme .calc-tab-btn.active {
+      color: var(--amber-400);
+      box-shadow: 0 4px 10px rgba(251, 191, 36, 0.12);
+    }
+
+    .calc-results {
+      background: var(--nav-link-hover-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .calc-result-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .calc-result-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .calc-result-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .calc-result-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .calc-result-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      transition: color 0.3s;
+    }
+
+    .hidden-page {
+      display: none !important;
+    }
+
+    /* ── Type Card Interactive Cursor & Hover ──────── */
+    .type-card {
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .type-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px -8px rgba(16, 185, 129, 0.25);
+    }
+
+    /* ── Video / AI Modal Styling ───────────────────── */
+    .video-modal-overlay {
+      display: none !important;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(10, 15, 29, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      align-items: center;
+      justify-content: center;
+      z-index: 999999 !important;
+      padding: 20px;
+    }
+
+    .video-modal-overlay.active {
+      display: flex !important;
+      animation: modalFadeIn 0.25s ease forwards;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .video-modal-container {
+      width: 100%;
+      max-width: 820px;
+      background: var(--bg-card-solid, #ffffff);
+      border: 1px solid var(--border, rgba(16, 185, 129, 0.2));
+      border-radius: 20px;
+      box-shadow: 0 30px 70px -10px rgba(0, 0, 0, 0.6), 0 0 30px rgba(16, 185, 129, 0.15);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: scale(0.92) translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 90vh;
+    }
+
+    .video-modal-overlay.active .video-modal-container {
+      transform: scale(1) translateY(0);
+    }
+
+    .video-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+      background: var(--bg-card, rgba(255, 255, 255, 0.9));
+    }
+
+    .video-modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .video-modal-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #10B981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .video-modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary, #0F2D24);
+      margin: 0;
+    }
+
+    .video-modal-close {
+      background: rgba(0, 0, 0, 0.05);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--text-primary, #0F2D24);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .video-modal-close:hover {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      transform: rotate(90deg);
+    }
+
+    .video-modal-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 24px;
+      background: var(--bg-deep, #F0FDF4);
+      border-bottom: 1px solid var(--border, rgba(16, 185, 129, 0.15));
+    }
+
+    .v-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted, #5C7A70);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .v-tab-btn:hover {
+      color: var(--text-primary, #0F2D24);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .v-tab-btn.active {
+      background: #10B981;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .video-modal-body {
+      position: relative;
+      background: #090D16;
+      width: 100%;
+    }
+
+    .modal-tab-content {
+      display: none;
+    }
+
+    .modal-tab-content.active {
+      display: block;
+    }
+
+    .video-iframe-wrap {
+      position: relative;
+      padding-top: 56.25%; /* 16:9 */
+      width: 100%;
+    }
+
+    .video-iframe-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .ai-sim-screen {
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(180deg, #0B132B 0%, #1C2541 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-modal-footer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 16px 24px;
+      background: var(--bg-card, rgba(255, 255, 255, 0.95));
+      border-top: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    }
+
+    .modal-info-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .modal-info-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted, #5C7A70);
+      font-weight: 700;
+    }
+
+    .modal-info-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary, #0F2D24);
+    }
+
+    .modal-info-val.text-emerald {
+      color: #10B981;
+    }
+
+    /* Dark Theme Adjustments */
+    body.dark-theme .video-modal-container {
+      background: #0F172A;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    body.dark-theme .video-modal-header {
+      background: #1E293B;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    body.dark-theme .video-modal-title {
+      color: #F1F5F9;
+    }
+    body.dark-theme .video-modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F1F5F9;
+    }
+    body.dark-theme .video-modal-tabs {
+      background: #0F172A;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    body.dark-theme .video-modal-footer {
+      background: #1E293B;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    body.dark-theme .modal-info-val {
+      color: #F1F5F9;
+    }
+
+    /* ── Voice Explainer Audio Tour Badge ───────────── */
+    .voice-tour-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 8px 18px;
+      background: var(--bg-card, rgba(255, 255, 255, 0.85));
+      border: 1.5px solid var(--border, rgba(16, 185, 129, 0.25));
+      border-radius: 30px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary, #0F2D24);
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.08);
+      transition: all 0.25s var(--ease-smooth);
+      user-select: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .voice-tour-badge:hover {
+      background: var(--bg-card-solid, #ffffff);
+      border-color: #10B981;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.2);
+    }
+
+    .voice-tour-badge.playing {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: #10B981;
+      color: #047857;
+    }
+
+    .voice-play-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gradient-earth, linear-gradient(135deg, #10B981 0%, #047857 100%));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+      overflow: hidden;
+    }
+
+    .voice-robot-avatar {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+
+    .voice-tour-badge:hover .voice-robot-avatar {
+      transform: scale(1.15);
+    }
+
+    .voice-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .voice-tour-badge.playing .voice-bars {
+      display: inline-flex;
+    }
+
+    .voice-tour-badge.playing .voice-robot-avatar {
+      display: none;
+    }
+
+    /* ── Robot Avatar Floating Animations ─────────── */
+    @keyframes robotLevitate {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    .chatbot-avatar-img {
+      width: 76px;
+      height: 60px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(16, 185, 129, 0.4));
+      animation: robotLevitate 3s ease-in-out infinite;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .chatbot-toggle:hover .chatbot-avatar-img {
+      transform: scale(1.12) translateY(-4px);
+    }
+
+    .chatbot-header-avatar-img {
+      width: 48px;
+      height: 36px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.25));
+    }
+
+    .chatbot-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .bot-welcome-card {
+      text-align: center;
+      padding: 16px 12px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .bot-welcome-img {
+      width: 120px;
+      height: 80px;
+      object-fit: contain;
+      margin: 0 auto 8px;
+      display: block;
+      animation: robotLevitate 3.5s ease-in-out infinite;
+      filter: drop-shadow(0 6px 16px rgba(16, 185, 129, 0.35));
+    }
+
+    .bot-welcome-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .bot-welcome-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .voice-bars span {
+      width: 3px;
+      background: #10B981;
+      border-radius: 2px;
+      animation: soundBars 0.7s ease-in-out infinite alternate;
+    }
+
+    .voice-bars span:nth-child(1) { animation-delay: 0.1s; height: 40%; }
+    .voice-bars span:nth-child(2) { animation-delay: 0.3s; height: 100%; }
+    .voice-bars span:nth-child(3) { animation-delay: 0.2s; height: 70%; }
+    .voice-bars span:nth-child(4) { animation-delay: 0.4s; height: 50%; }
+
+    @keyframes soundBars {
+      0% { height: 20%; }
+      100% { height: 100%; }
+    }
+
+    /* ── Weather & Safeguard Simulator ──────────────── */
+    .weather-sim-bar {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: var(--bg-deep, #F0FDF4);
+      border: 1px solid var(--border, rgba(16, 185, 129, 0.2));
+      border-radius: var(--radius-md, 14px);
+    }
+
+    .weather-bar-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .weather-bar-title span {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary, #0F2D24);
+    }
+
+    .weather-bar-title small {
+      font-size: 0.8rem;
+      color: var(--text-muted, #5C7A70);
+    }
+
+    .weather-presets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .weather-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 8px;
+      background: var(--bg-card-solid, #ffffff);
+      border: 1.5px solid var(--border, rgba(0,0,0,0.08));
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+
+    .weather-btn:hover {
+      border-color: #10B981;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+    }
+
+    .weather-btn.active {
+      background: #10B981;
+      border-color: #059669;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+    }
+
+    .weather-btn .w-icon {
+      font-size: 1.3rem;
+      margin-bottom: 2px;
+    }
+
+    .weather-btn .w-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .weather-btn .w-val {
+      font-size: 0.72rem;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    .weather-btn.active .w-val {
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    .weather-status-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: var(--bg-card-solid, #ffffff);
+      border: 1px solid var(--border, rgba(16, 185, 129, 0.2));
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .weather-status-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .weather-status-text {
+      flex: 1;
+    }
+
+    .weather-status-text strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-primary, #0F2D24);
+      margin-bottom: 2px;
+    }
+
+    .weather-status-text p {
+      font-size: 0.78rem;
+      color: var(--text-muted, #5C7A70);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .weather-status-tags {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .ws-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .tag-irradiance {
+      background: rgba(245, 158, 11, 0.15);
+      color: #D97706;
+    }
+
+    .tag-mode {
+      background: rgba(16, 185, 129, 0.15);
+      color: #059669;
+    }
+
+    /* Dark mode for new widgets */
+    body.dark-theme .voice-tour-badge {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #F1F5F9;
+    }
+    body.dark-theme .voice-tour-badge:hover {
+      background: #1E293B;
+      border-color: #10B981;
+    }
+    body.dark-theme .voice-tour-badge.playing {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34D399;
+    }
+    body.dark-theme .weather-sim-bar {
+      background: #0F172A;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    body.dark-theme .weather-btn {
+      background: #1E293B;
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #F1F5F9;
+    }
+    body.dark-theme .weather-btn.active {
+      background: #10B981;
+      border-color: #059669;
+      color: #fff;
+    }
+    body.dark-theme .weather-status-banner {
+      background: #1E293B;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    body.dark-theme .weather-status-text strong {
+      color: #F1F5F9;
+    }
+    body.dark-theme .weather-status-text p {
+      color: #94A3B8;
+    }
+    body.dark-theme .weather-bar-title span {
+      color: #F1F5F9;
+    }
+    body.dark-theme .weather-bar-title small {
+      color: #94A3B8;
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" id="nav-logo" onclick="event.preventDefault(); showPage('hero');">
+        <svg class="nav-logo-icon glowing-sun" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="6" fill="url(#sunGrad)"/>
+          <g stroke="url(#rayGrad)" stroke-width="2" stroke-linecap="round">
+            <line x1="16" y1="2" x2="16" y2="7"/>
+            <line x1="16" y1="25" x2="16" y2="30"/>
+            <line x1="2" y1="16" x2="7" y2="16"/>
+            <line x1="25" y1="16" x2="30" y2="16"/>
+            <line x1="6.1" y1="6.1" x2="9.6" y2="9.6"/>
+            <line x1="22.4" y1="22.4" x2="25.9" y2="25.9"/>
+            <line x1="6.1" y1="25.9" x2="9.6" y2="22.4"/>
+            <line x1="22.4" y1="9.6" x2="25.9" y2="6.1"/>
+          </g>
+          <defs>
+            <radialGradient id="sunGrad"><stop stop-color="#FBBF24"/><stop offset="1" stop-color="#F59E0B"/></radialGradient>
+            <linearGradient id="rayGrad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#FBBF24"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+          </defs>
+        </svg>
+        <span>SolarTrack</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero" class="nav-link active" data-section="hero" onclick="event.preventDefault(); showPage('hero');">Home</a></li>
+        <li><a href="#how-it-works" class="nav-link" data-section="how-it-works" onclick="event.preventDefault(); showPage('how-it-works');">How It Works</a></li>
+        <li><a href="#types" class="nav-link" data-section="types" onclick="event.preventDefault(); showPage('types');">Types</a></li>
+        <li><a href="#impact" class="nav-link" data-section="impact" onclick="event.preventDefault(); showPage('impact');">Impact</a></li>
+        <li><a href="#agrivoltaics" class="nav-link" data-section="agrivoltaics" onclick="event.preventDefault(); showPage('agrivoltaics');">Agrivoltaics</a></li>
+      </ul>
+      <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle Theme">
+        <span class="theme-btn-icon sun-icon">☀️ Light</span>
+        <span class="theme-btn-icon moon-icon">🌙 Dark</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="static/images/solar-hero.jpg" alt="Aerial view of a solar farm at sunset" class="hero-bg-img" loading="eager" fetchpriority="high">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-particles" id="hero-particles" aria-hidden="true"></div>
+    <div class="hero-content" data-aos="fade-up">
+      <span class="hero-badge">🌍 EVS Project — Sustainable Energy</span>
+      <h1 class="hero-title glowing-sun">
+        Maximizing Solar Energy<br>
+        with <span class="gradient-text">Smart Tracking</span> Systems
+      </h1>
+      <p class="hero-subtitle">
+        Why stand still when the sun moves? Discover how tracking technology increases solar panel efficiency by up to <strong>40%</strong>.
+      </p>
+      <div class="voice-tour-badge" id="voice-badge-hero" onclick="playVoiceSummary('hero')">
+        <div class="voice-play-icon">
+          <img src="static/images/solarbot-avatar.png" alt="SolarBot" class="voice-robot-avatar">
+          <div class="voice-bars"><span></span><span></span><span></span><span></span></div>
+        </div>
+        <span class="voice-tour-label">🤖 SolarBot Voice: Project Overview (30s)</span>
+      </div>
+      <div class="hero-cta" style="margin-top: 24px;">
+        <a href="#how-it-works" class="btn btn-primary" id="hero-cta-learn" onclick="event.preventDefault(); showPage('how-it-works');">
+          Explore the Science
+          <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </a>
+        <a href="#how-it-works" class="btn btn-ghost" id="hero-cta-sim" onclick="event.preventDefault(); showPage('how-it-works');">
+          ▶ Try Simulation
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="40">0</span><span class="hero-stat-unit">%</span>
+          <span class="hero-stat-label">More Efficiency</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="30">0</span><span class="hero-stat-unit">%</span>
+          <span class="hero-stat-label">Less Land Needed</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="12">0</span><span class="hero-stat-unit">hrs</span>
+          <span class="hero-stat-label">Sun Tracking</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator" id="scroll-indicator">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ===================== INTRO TEXT ===================== -->
+  <section class="intro" id="intro">
+    <div class="container">
+      <div class="intro-card glass-card" data-aos="fade-up">
+        <div class="intro-icon">☀️</div>
+        <p class="intro-text">
+          Traditional solar panels are fixed in one position, meaning they only capture maximum sunlight for a few hours a day. A <strong>Smart Solar Tracking System</strong> solves this by automatically tilting and rotating the solar panels to follow the sun's path from east to west. By maintaining a direct angle with the sun's rays, these systems generate significantly more sustainable energy, making them a vital technology for a greener future.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="section how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">The Mechanism</span>
+        <h2 class="section-title">The Science of <span class="gradient-text">Solar Tracking</span></h2>
+        <p class="section-desc">Smart trackers use a combination of hardware and software to optimize energy generation.</p>
+        <div class="voice-tour-badge" id="voice-badge-how-it-works" onclick="playVoiceSummary('how-it-works')">
+          <div class="voice-play-icon">
+            <img src="static/images/solarbot-avatar.png" alt="SolarBot" class="voice-robot-avatar">
+            <div class="voice-bars"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <span class="voice-tour-label">🤖 SolarBot Voice: Hardware & Algorithm</span>
+        </div>
+      </div>
+
+      <div class="mechanism-grid">
+        <!-- Sensors -->
+        <div class="mechanism-card glass-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="mechanism-icon-wrap">
+            <div class="mechanism-icon">
+              <svg viewBox="0 0 48 48" fill="none" width="32" height="32">
+                <circle cx="24" cy="24" r="10" stroke="url(#sensGrad)" stroke-width="2.5"/>
+                <circle cx="24" cy="24" r="4" fill="url(#sensGrad)"/>
+                <path d="M24 4v6M24 38v6M4 24h6M38 24h6" stroke="url(#sensGrad)" stroke-width="2" stroke-linecap="round"/>
+                <defs><linearGradient id="sensGrad" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#FBBF24"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+          <h3 class="mechanism-title">Sensors (LDRs)</h3>
+          <p class="mechanism-desc">Light Dependent Resistors detect the intensity of sunlight from multiple directions, determining where the brightest light is coming from.</p>
+          <div class="mechanism-tag">Hardware</div>
+        </div>
+
+        <!-- Microcontroller -->
+        <div class="mechanism-card glass-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="mechanism-icon-wrap">
+            <div class="mechanism-icon">
+              <svg viewBox="0 0 48 48" fill="none" width="32" height="32">
+                <rect x="12" y="12" width="24" height="24" rx="4" stroke="url(#mcuGrad)" stroke-width="2.5"/>
+                <rect x="18" y="18" width="12" height="12" rx="2" fill="url(#mcuGrad)" opacity="0.3"/>
+                <path d="M20 8v4M28 8v4M20 36v4M28 36v4M8 20h4M8 28h4M36 20h4M36 28h4" stroke="url(#mcuGrad)" stroke-width="2" stroke-linecap="round"/>
+                <defs><linearGradient id="mcuGrad" x1="8" y1="8" x2="40" y2="40"><stop stop-color="#818CF8"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+          <h3 class="mechanism-title">Microcontroller</h3>
+          <p class="mechanism-desc">A "brain" (like an Arduino) processes the sensor data in real-time, calculating the optimal panel angle for maximum sunlight capture.</p>
+          <div class="mechanism-tag">Processing</div>
+        </div>
+
+        <!-- Motors -->
+        <div class="mechanism-card glass-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="mechanism-icon-wrap">
+            <div class="mechanism-icon">
+              <svg viewBox="0 0 48 48" fill="none" width="32" height="32">
+                <circle cx="24" cy="24" r="14" stroke="url(#motGrad)" stroke-width="2.5"/>
+                <circle cx="24" cy="24" r="6" stroke="url(#motGrad)" stroke-width="2"/>
+                <circle cx="24" cy="24" r="2" fill="url(#motGrad)"/>
+                <path d="M24 10v4M24 34v4M10 24h4M34 24h4" stroke="url(#motGrad)" stroke-width="2" stroke-linecap="round"/>
+                <defs><linearGradient id="motGrad" x1="10" y1="10" x2="38" y2="38"><stop stop-color="#34D399"/><stop offset="1" stop-color="#10B981"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+          <h3 class="mechanism-title">Actuators / Motors</h3>
+          <p class="mechanism-desc">Servo or stepper motors physically rotate the panels based on the microcontroller's commands, ensuring constant alignment with the sun.</p>
+          <div class="mechanism-tag">Actuation</div>
+        </div>
+      </div>
+
+      <div class="flow-visual" data-aos="fade-up">
+        <div class="flow-step">
+          <div class="flow-dot" style="--dot-color: #FBBF24"></div>
+          <span>Sunlight hits LDRs</span>
+        </div>
+        <div class="flow-line"></div>
+        <div class="flow-step">
+          <div class="flow-dot" style="--dot-color: #818CF8"></div>
+          <span>Arduino processes data</span>
+        </div>
+        <div class="flow-line"></div>
+        <div class="flow-step">
+          <div class="flow-dot" style="--dot-color: #34D399"></div>
+          <span>Motors rotate panel</span>
+        </div>
+        <div class="flow-line"></div>
+        <div class="flow-step">
+          <div class="flow-dot" style="--dot-color: #F97316"></div>
+          <span>Max energy captured</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INTERACTIVE COMPONENTS SECTION ===================== -->
+  <section class="section components-section" id="interactive-components">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">System Anatomy</span>
+        <h2 class="section-title">Interactive <span class="gradient-text">System Components</span></h2>
+        <p class="section-desc">Click on any component in the engineering diagram below to explore its function, role, and signal flow in the solar tracking system.</p>
+      </div>
+
+      <div class="components-wrapper" data-aos="fade-up">
+        <!-- Column 1: Interactive System Diagram -->
+        <div class="component-diagram-card glass-card">
+          <svg viewBox="0 0 550 420" class="solar-system-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="panelGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1E40AF" />
+                <stop offset="100%" stop-color="#3B82F6" />
+              </linearGradient>
+              <linearGradient id="arduinoGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00979C" />
+                <stop offset="100%" stop-color="#006468" />
+              </linearGradient>
+              <linearGradient id="servoGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#4B5563" />
+                <stop offset="100%" stop-color="#1F2937" />
+              </linearGradient>
+              <linearGradient id="ldrGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#EF4444" />
+                <stop offset="100%" stop-color="#B91C1C" />
+              </linearGradient>
+            </defs>
+
+            <!-- Base Wires (Dull state) -->
+            <path id="wire-ldr-left" d="M 140 100 L 110 100 L 110 260 L 160 260 L 160 300" fill="none" stroke="#D1D5DB" stroke-width="2.5" opacity="0.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="wire-ldr-right" d="M 410 100 L 440 100 L 440 260 L 390 260 L 390 300" fill="none" stroke="#D1D5DB" stroke-width="2.5" opacity="0.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="wire-arduino-servo" d="M 275 300 L 275 220" fill="none" stroke="#D1D5DB" stroke-width="2.5" opacity="0.4" stroke-linecap="round" />
+            <path id="shaft-servo-panel" d="M 275 160 L 275 140" fill="none" stroke="#9CA3AF" stroke-width="6" stroke-linecap="round" />
+
+            <!-- Animated Active Wires (Overlay) -->
+            <path id="active-wire-ldr-left" class="signal-path" d="M 140 100 L 110 100 L 110 260 L 160 260 L 160 300" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="6,6" opacity="0" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="active-wire-ldr-right" class="signal-path" d="M 410 100 L 440 100 L 440 260 L 390 260 L 390 300" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="6,6" opacity="0" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="active-wire-arduino-servo" class="signal-path" d="M 275 300 L 275 220" fill="none" stroke="#818CF8" stroke-width="2.5" stroke-dasharray="6,6" opacity="0" stroke-linecap="round" />
+            <path id="active-shaft-servo-panel" class="signal-path" d="M 275 160 L 275 140" fill="none" stroke="#10B981" stroke-width="3" stroke-dasharray="4,4" opacity="0" stroke-linecap="round" />
+
+            <!-- Arduino UNO Group -->
+            <g id="comp-arduino" class="interactive-part" tabindex="0" role="button" aria-label="Arduino UNO">
+              <!-- Arduino Board Outline -->
+              <rect x="150" y="300" width="250" height="100" rx="8" fill="url(#arduinoGrad)" class="part-shape" />
+              <!-- Headers (Black rows) -->
+              <rect x="170" y="303" width="210" height="8" fill="#1F2937" />
+              <rect x="170" y="389" width="210" height="8" fill="#1F2937" />
+              <!-- Pin Sockets (dots) -->
+              <g fill="#9CA3AF">
+                <circle cx="178" cy="307" r="1.5" /><circle cx="188" cy="307" r="1.5" /><circle cx="198" cy="307" r="1.5" /><circle cx="208" cy="307" r="1.5" /><circle cx="218" cy="307" r="1.5" /><circle cx="228" cy="307" r="1.5" /><circle cx="238" cy="307" r="1.5" /><circle cx="248" cy="307" r="1.5" /><circle cx="258" cy="307" r="1.5" /><circle cx="268" cy="307" r="1.5" /><circle cx="278" cy="307" r="1.5" /><circle cx="288" cy="307" r="1.5" /><circle cx="298" cy="307" r="1.5" /><circle cx="308" cy="307" r="1.5" /><circle cx="318" cy="307" r="1.5" /><circle cx="328" cy="307" r="1.5" /><circle cx="338" cy="307" r="1.5" /><circle cx="348" cy="307" r="1.5" /><circle cx="358" cy="307" r="1.5" /><circle cx="368" cy="307" r="1.5" />
+                <circle cx="178" cy="393" r="1.5" /><circle cx="188" cy="393" r="1.5" /><circle cx="198" cy="393" r="1.5" /><circle cx="208" cy="393" r="1.5" /><circle cx="218" cy="393" r="1.5" /><circle cx="228" cy="393" r="1.5" /><circle cx="238" cy="393" r="1.5" /><circle cx="248" cy="393" r="1.5" /><circle cx="258" cy="393" r="1.5" /><circle cx="268" cy="393" r="1.5" /><circle cx="278" cy="393" r="1.5" /><circle cx="288" cy="393" r="1.5" /><circle cx="298" cy="393" r="1.5" /><circle cx="308" cy="393" r="1.5" /><circle cx="318" cy="393" r="1.5" /><circle cx="328" cy="393" r="1.5" /><circle cx="338" cy="393" r="1.5" /><circle cx="348" cy="393" r="1.5" /><circle cx="358" cy="393" r="1.5" /><circle cx="368" cy="393" r="1.5" />
+              </g>
+              <!-- USB Port -->
+              <rect x="135" y="315" width="30" height="20" rx="2" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" />
+              <!-- DC Jack -->
+              <rect x="140" y="355" width="25" height="25" rx="3" fill="#111827" />
+              <!-- Main MCU Chip ATmega328P -->
+              <rect x="250" y="335" width="90" height="18" rx="2" fill="#1F2937" stroke="#374151" stroke-width="1" />
+              <text x="295" y="347" fill="#9CA3AF" font-family="monospace" font-size="8" text-anchor="middle" letter-spacing="1">ATMEGA328P</text>
+              <!-- Reset Button -->
+              <rect x="375" y="310" width="12" height="12" rx="2" fill="#EF4444" />
+              <text x="205" y="355" fill="rgba(255,255,255,0.7)" font-family="sans-serif" font-size="10" font-weight="bold">Arduino UNO</text>
+            </g>
+
+            <!-- Servo Motor Group -->
+            <g id="comp-servo" class="interactive-part" tabindex="0" role="button" aria-label="Servo Motor">
+              <rect x="245" y="160" width="60" height="60" rx="6" fill="url(#servoGrad)" class="part-shape" />
+              <rect x="235" y="170" width="10" height="8" rx="1" fill="#4B5563" />
+              <rect x="305" y="170" width="10" height="8" rx="1" fill="#4B5563" />
+              <circle cx="275" cy="190" r="15" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1.5" />
+              <circle cx="275" cy="190" r="6" fill="#D1D5DB" />
+              <path d="M 263 190 Q 275 170 287 190 Q 275 210 263 190 Z" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" transform="rotate(30 275 190)" />
+              <text x="275" y="240" fill="var(--text-muted)" font-family="sans-serif" font-size="9" text-anchor="middle">Actuator Axis</text>
+            </g>
+
+            <!-- Solar Panel Group -->
+            <g id="comp-panel" class="interactive-part" tabindex="0" role="button" aria-label="Solar Panel">
+              <polygon points="265,140 285,140 290,100 260,100" fill="#4B5563" />
+              <polygon points="140,100 410,100 370,50 180,50" fill="url(#panelGrad)" stroke="#60A5FA" stroke-width="2" class="part-shape" />
+              
+              <!-- Grid Lines -->
+              <line x1="218" y1="50" x2="195" y2="100" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+              <line x1="256" y1="50" x2="250" y2="100" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+              <line x1="294" y1="50" x2="305" y2="100" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+              <line x1="332" y1="50" x2="357" y2="100" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+              <line x1="170" y1="62.5" x2="380" y2="62.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+              <line x1="160" y1="75" x2="390" y2="75" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+              <line x1="150" y1="87.5" x2="400" y2="87.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+
+              <g id="sun-rays" opacity="0">
+                <line x1="275" y1="10" x2="275" y2="35" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4,4" />
+                <line x1="220" y1="15" x2="235" y2="35" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4,4" />
+                <line x1="330" y1="15" x2="315" y2="35" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4,4" />
+              </g>
+            </g>
+
+            <!-- LDR Sensors Group -->
+            <g id="comp-ldr" class="interactive-part" tabindex="0" role="button" aria-label="LDR Sensors">
+              <!-- Left LDR -->
+              <g transform="translate(140, 100)">
+                <circle cx="0" cy="0" r="10" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1.5" />
+                <circle cx="0" cy="0" r="7" fill="url(#ldrGrad)" class="part-shape" />
+                <path d="M -4 -2 L -2 2 L 0 -2 L 2 2 L 4 -2" fill="none" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <!-- Right LDR -->
+              <g transform="translate(410, 100)">
+                <circle cx="0" cy="0" r="10" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1.5" />
+                <circle cx="0" cy="0" r="7" fill="url(#ldrGrad)" class="part-shape" />
+                <path d="M -4 -2 L -2 2 L 0 -2 L 2 2 L 4 -2" fill="none" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <g id="ldr-rays" opacity="0">
+                <line x1="120" y1="70" x2="135" y2="90" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" />
+                <line x1="140" y1="65" x2="140" y2="85" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" />
+                <line x1="430" y1="70" x2="415" y2="90" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" />
+                <line x1="410" y1="65" x2="410" y2="85" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- Label triggers -->
+            <g class="svg-label-trigger" data-target="comp-panel" transform="translate(400, 50)">
+              <line x1="-30" y1="25" x2="-8" y2="8" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="3,3" />
+              <rect x="-8" y="-12" width="105" height="24" rx="12" fill="var(--bg-card-solid)" stroke="var(--border)" stroke-width="1" class="label-pill" />
+              <circle cx="4" cy="0" r="4" fill="#3B82F6" />
+              <text x="18" y="4" font-family="sans-serif" font-size="10" font-weight="600" fill="var(--text-primary)">Solar Panel</text>
+            </g>
+
+            <g class="svg-label-trigger" data-target="comp-ldr" transform="translate(30, 90)">
+              <line x1="100" y1="10" x2="120" y2="10" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="3,3" />
+              <rect x="-8" y="-12" width="108" height="24" rx="12" fill="var(--bg-card-solid)" stroke="var(--border)" stroke-width="1" class="label-pill" />
+              <circle cx="4" cy="0" r="4" fill="#EF4444" />
+              <text x="18" y="4" font-family="sans-serif" font-size="10" font-weight="600" fill="var(--text-primary)">LDR Sensors</text>
+            </g>
+
+            <g class="svg-label-trigger" data-target="comp-servo" transform="translate(390, 180)">
+              <line x1="-20" y1="10" x2="-45" y2="10" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="3,3" />
+              <rect x="-8" y="-12" width="105" height="24" rx="12" fill="var(--bg-card-solid)" stroke="var(--border)" stroke-width="1" class="label-pill" />
+              <circle cx="4" cy="0" r="4" fill="#4B5563" />
+              <text x="18" y="4" font-family="sans-serif" font-size="10" font-weight="600" fill="var(--text-primary)">Servo Motor</text>
+            </g>
+
+            <g class="svg-label-trigger" data-target="comp-arduino" transform="translate(30, 340)">
+              <line x1="100" y1="10" x2="135" y2="20" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="3,3" />
+              <rect x="-8" y="-12" width="105" height="24" rx="12" fill="var(--bg-card-solid)" stroke="var(--border)" stroke-width="1" class="label-pill" />
+              <circle cx="4" cy="0" r="4" fill="#00979C" />
+              <text x="18" y="4" font-family="sans-serif" font-size="10" font-weight="600" fill="var(--text-primary)">Arduino UNO</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Column 2: Component Details Card -->
+        <div class="component-details-card glass-card" id="details-card">
+          <div class="details-content-wrapper">
+            <div>
+              <div class="details-header">
+                <div class="details-title-wrap">
+                  <span class="details-subtitle">System Overview</span>
+                  <h3>Solar Tracker Anatomy</h3>
+                </div>
+              </div>
+              <div class="details-body">
+                <div class="details-section">
+                  <div class="details-section-title">Description</div>
+                  <div class="details-section-body">
+                    Click on any component in the engineering diagram (like the Solar Panel, LDR Sensors, Servo Motor, or Arduino UNO) to view its purpose, functional role, and real-time connectivity within the overall tracking system.
+                  </div>
+                </div>
+                <div class="details-section">
+                  <div class="details-section-title">How Interactivity Works</div>
+                  <div class="details-section-body">
+                    Hovering over a component highlights it visually. Clicking updates this card dynamically and simulates signal flow wires in the schematic, showing how data and power transfer across the device.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="details-footer">
+              <div class="flow-chart-title">Component Relationship Flow</div>
+              <div class="flow-chart" id="components-flow">
+                <div class="flow-node" data-flow="comp-ldr">LDR Sensors</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node" data-flow="comp-arduino">Arduino UNO</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node" data-flow="comp-servo">Servo Motor</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node" data-flow="comp-panel">Panel Position</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INTERACTIVE SIMULATION ===================== -->
+  <section class="section simulation-section" id="simulation">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Interactive Demo</span>
+        <h2 class="section-title">See Tracking <span class="gradient-text">In Action</span></h2>
+        <p class="section-desc">Drag the sun across the sky and compare how a tracking panel captures more energy than a fixed one.</p>
+      </div>
+
+      <div class="sim-wrapper glass-card" data-aos="fade-up">
+        <canvas id="sim-canvas" width="800" height="400"></canvas>
+        <div class="sim-controls">
+          <div class="sim-control-group">
+            <label for="sim-time-slider" class="sim-label">Time of Day</label>
+            <input type="range" id="sim-time-slider" min="0" max="100" value="50" class="sim-slider">
+            <div class="sim-time-labels">
+              <span>6 AM</span>
+              <span>12 PM</span>
+              <span>6 PM</span>
+            </div>
+          </div>
+          <div class="sim-stats">
+            <div class="sim-stat">
+              <span class="sim-stat-label">Fixed Panel</span>
+              <span class="sim-stat-value" id="sim-fixed-val">0<small>%</small></span>
+            </div>
+            <div class="sim-stat sim-stat-highlight">
+              <span class="sim-stat-label">Tracking Panel</span>
+              <span class="sim-stat-value" id="sim-tracking-val">0<small>%</small></span>
+            </div>
+            <div class="sim-stat">
+              <span class="sim-stat-label">Gain</span>
+              <span class="sim-stat-value sim-gain" id="sim-gain-val">+0<small>%</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weather & Safeguard Simulator -->
+        <div class="weather-sim-bar">
+          <div class="weather-bar-title">
+            <span>🌦️ Weather & Solar Irradiance Simulator:</span>
+            <small>Simulate environmental conditions & smart mechanical safeguard modes</small>
+          </div>
+          <div class="weather-presets">
+            <button class="weather-btn active" id="wbtn-sunny" data-weather="sunny" onclick="setWeatherCondition('sunny')">
+              <span class="w-icon">☀️</span>
+              <span class="w-name">Clear Sky</span>
+              <span class="w-val">1000 W/m²</span>
+            </button>
+            <button class="weather-btn" id="wbtn-cloudy" data-weather="cloudy" onclick="setWeatherCondition('cloudy')">
+              <span class="w-icon">⛅</span>
+              <span class="w-name">Overcast Clouds</span>
+              <span class="w-val">550 W/m²</span>
+            </button>
+            <button class="weather-btn" id="wbtn-storm" data-weather="storm" onclick="setWeatherCondition('storm')">
+              <span class="w-icon">⛈️</span>
+              <span class="w-name">Wind Storm (Stow)</span>
+              <span class="w-val">Safe 0° Flat</span>
+            </button>
+            <button class="weather-btn" id="wbtn-dust" data-weather="dust" onclick="setWeatherCondition('dust')">
+              <span class="w-icon">🏜️</span>
+              <span class="w-name">Dust Alert</span>
+              <span class="w-val">Self-Clean 60°</span>
+            </button>
+          </div>
+          
+          <div class="weather-status-banner" id="weather-status-banner">
+            <div class="weather-status-icon" id="ws-icon">☀️</div>
+            <div class="weather-status-text">
+              <strong id="ws-title">Optimal Direct Sunlight Mode</strong>
+              <p id="ws-desc">LDR sensors detect high direct beam radiation. Servos actively maintain a 90° perpendicular angle with peak 1000 W/m² irradiance.</p>
+            </div>
+            <div class="weather-status-tags">
+              <span class="ws-tag tag-irradiance" id="ws-irr">1000 W/m²</span>
+              <span class="ws-tag tag-mode" id="ws-mode">Active Tracking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TYPES OF TRACKERS ===================== -->
+  <section class="section types-section" id="types">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Comparison</span>
+        <h2 class="section-title">Single-Axis vs. <span class="gradient-text">Dual-Axis</span> Trackers</h2>
+        <p class="section-desc">Not all tracking systems are the same. They are categorized by how they move.</p>
+        <div class="voice-tour-badge" id="voice-badge-types" onclick="playVoiceSummary('types')">
+          <div class="voice-play-icon">
+            <img src="static/images/solarbot-avatar.png" alt="SolarBot" class="voice-robot-avatar">
+            <div class="voice-bars"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <span class="voice-tour-label">🤖 SolarBot Voice: Single vs Dual-Axis</span>
+        </div>
+      </div>
+
+      <div class="types-grid">
+        <!-- Fixed -->
+        <div class="type-card glass-card" data-aos="fade-right" data-aos-delay="100" data-type="fixed" onclick="openTypeVideo('fixed')">
+          <div class="type-header type-fixed">
+            <div class="type-badge">Baseline</div>
+            <div class="type-visual">
+              <svg viewBox="0 0 120 80" fill="none" class="type-svg">
+                <rect x="30" y="20" width="60" height="35" rx="3" fill="url(#panelGrad)" stroke="#64748B" stroke-width="1.5"/>
+                <line x1="60" y1="55" x2="60" y2="75" stroke="#64748B" stroke-width="3"/>
+                <line x1="40" y1="75" x2="80" y2="75" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                <defs><linearGradient id="panelGrad" x1="30" y1="20" x2="90" y2="55"><stop stop-color="#1E293B"/><stop offset="1" stop-color="#334155"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+          <div class="type-body">
+            <h3 class="type-name">Fixed Panel</h3>
+            <p class="type-movement"><strong>Movement:</strong> None</p>
+            <div class="type-efficiency">
+              <span class="type-efficiency-label">Efficiency Gain</span>
+              <div class="type-bar-track"><div class="type-bar" style="--bar-width: 0%; --bar-color: #64748B"></div></div>
+              <span class="type-efficiency-val">0% (Baseline)</span>
+            </div>
+            <p class="type-use"><strong>Best Use:</strong> Residential rooftops where space and weight are limited.</p>
+            <button class="btn btn-ghost type-video-btn" data-type="fixed" onclick="event.stopPropagation(); openTypeVideo('fixed')" style="margin-top: 15px; width: 100%; padding: 10px 16px; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
+              <span>▶ Watch AI Explainer</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Single-Axis -->
+        <div class="type-card glass-card" data-aos="fade-up" data-aos-delay="200" data-type="single" onclick="openTypeVideo('single')">
+          <div class="type-header type-single">
+            <div class="type-badge type-badge-primary">Popular</div>
+            <div class="type-visual">
+              <svg viewBox="0 0 120 80" fill="none" class="type-svg type-svg-single">
+                <g class="single-axis-panel">
+                  <rect x="25" y="18" width="70" height="35" rx="3" fill="url(#panelGrad2)" stroke="#818CF8" stroke-width="1.5" transform="rotate(-15 60 35)"/>
+                </g>
+                <circle cx="60" cy="55" r="4" fill="#818CF8"/>
+                <line x1="60" y1="59" x2="60" y2="75" stroke="#818CF8" stroke-width="3"/>
+                <line x1="40" y1="75" x2="80" y2="75" stroke="#818CF8" stroke-width="3" stroke-linecap="round"/>
+                <path d="M30 10 Q60 2 90 10" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+                <circle cx="30" cy="10" r="3" fill="#FBBF24" opacity="0.5"/>
+                <circle cx="90" cy="10" r="3" fill="#FBBF24" opacity="0.5"/>
+                <defs><linearGradient id="panelGrad2" x1="25" y1="18" x2="95" y2="53"><stop stop-color="#1E1B4B"/><stop offset="1" stop-color="#312E81"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+          <div class="type-body">
+            <h3 class="type-name">Single-Axis Tracker</h3>
+            <p class="type-movement"><strong>Movement:</strong> East ↔ West (Daily)</p>
+            <div class="type-efficiency">
+              <span class="type-efficiency-label">Efficiency Gain</span>
+              <div class="type-bar-track"><div class="type-bar" style="--bar-width: 68%; --bar-color: #10B981"></div></div>
+              <span class="type-efficiency-val">+25% to 30%</span>
+            </div>
+            <p class="type-use"><strong>Best Use:</strong> Large commercial solar farms in dry, sunny regions.</p>
+            <button class="btn btn-ghost type-video-btn" data-type="single" onclick="event.stopPropagation(); openTypeVideo('single')" style="margin-top: 15px; width: 100%; padding: 10px 16px; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
+              <span>▶ Watch AI Explainer</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dual-Axis -->
+        <div class="type-card glass-card type-card-featured" data-aos="fade-left" data-aos-delay="300" data-type="dual" onclick="openTypeVideo('dual')">
+          <div class="type-header type-dual">
+            <div class="type-badge type-badge-accent">Best</div>
+            <div class="type-visual">
+              <svg viewBox="0 0 120 80" fill="none" class="type-svg type-svg-dual">
+                <g class="dual-axis-panel">
+                  <rect x="25" y="15" width="70" height="35" rx="3" fill="url(#panelGrad3)" stroke="#F59E0B" stroke-width="1.5" transform="rotate(-20 60 32)"/>
+                </g>
+                <circle cx="60" cy="52" r="5" fill="#F59E0B"/>
+                <path d="M55 52 Q60 48 65 52" stroke="#F59E0B" stroke-width="2" fill="none"/>
+                <line x1="60" y1="57" x2="60" y2="75" stroke="#F59E0B" stroke-width="3"/>
+                <line x1="40" y1="75" x2="80" y2="75" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+                <path d="M25 8 Q60 -2 95 8" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+                <path d="M20 25 Q15 40 20 55" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+                <circle cx="25" cy="8" r="3" fill="#FBBF24" opacity="0.5"/>
+                <circle cx="95" cy="8" r="3" fill="#FBBF24" opacity="0.5"/>
+                <defs><linearGradient id="panelGrad3" x1="25" y1="15" x2="95" y2="50"><stop stop-color="#451A03"/><stop offset="1" stop-color="#78350F"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+          <div class="type-body">
+            <h3 class="type-name">Dual-Axis Tracker</h3>
+            <p class="type-movement"><strong>Movement:</strong> East ↔ West <em>and</em> North ↔ South (Seasonal)</p>
+            <div class="type-efficiency">
+              <span class="type-efficiency-label">Efficiency Gain</span>
+              <div class="type-bar-track"><div class="type-bar" style="--bar-width: 95%; --bar-color: #F59E0B"></div></div>
+              <span class="type-efficiency-val">+35% to 40%</span>
+            </div>
+            <p class="type-use"><strong>Best Use:</strong> High-latitude areas where the sun's seasonal height changes drastically.</p>
+            <button class="btn btn-primary type-video-btn" data-type="dual" onclick="event.stopPropagation(); openTypeVideo('dual')" style="margin-top: 15px; width: 100%; padding: 10px 16px; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; color: #fff;">
+              <span>▶ Watch AI Explainer</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="comparison-table-wrap glass-card" data-aos="fade-up">
+        <h3 class="table-title">📊 Quick Comparison</h3>
+        <div class="table-scroll">
+          <table class="comparison-table" id="comparison-table">
+            <thead>
+              <tr>
+                <th>Tracker Type</th>
+                <th>Movement</th>
+                <th>Efficiency Gain</th>
+                <th>Best Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fixed (No Tracker)</strong></td>
+                <td>None</td>
+                <td><span class="table-badge table-badge-neutral">Baseline (0%)</span></td>
+                <td>Residential rooftops where space and weight are limited.</td>
+              </tr>
+              <tr>
+                <td><strong>Single-Axis</strong></td>
+                <td>East ↔ West (Daily)</td>
+                <td><span class="table-badge table-badge-primary">+25% to 30%</span></td>
+                <td>Large commercial solar farms in dry, sunny regions.</td>
+              </tr>
+              <tr>
+                <td><strong>Dual-Axis</strong></td>
+                <td>East ↔ West AND North ↔ South</td>
+                <td><span class="table-badge table-badge-accent">+35% to 40%</span></td>
+                <td>High-latitude areas where the sun's seasonal height changes drastically.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ENVIRONMENTAL IMPACT ===================== -->
+  <section class="section impact-section" id="impact">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Why It Matters</span>
+        <h2 class="section-title">Impact on <span class="gradient-text">Sustainable Energy</span></h2>
+        <p class="section-desc">As the world shifts away from fossil fuels, we need to make renewable energy as efficient as possible.</p>
+        <div class="voice-tour-badge" id="voice-badge-impact" onclick="playVoiceSummary('impact')">
+          <div class="voice-play-icon">
+            <img src="static/images/solarbot-avatar.png" alt="SolarBot" class="voice-robot-avatar">
+            <div class="voice-bars"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <span class="voice-tour-label">🤖 SolarBot Voice: Environmental Impact</span>
+        </div>
+      </div>
+
+      <div class="impact-grid">
+        <!-- Land Conservation -->
+        <div class="impact-card glass-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="impact-icon-wrap">
+            <span class="impact-emoji">🌿</span>
+          </div>
+          <h3 class="impact-title">Land Conservation</h3>
+          <p class="impact-desc">Because tracking systems generate more power per panel, we can produce the same amount of electricity using <strong>fewer panels and less land</strong>.</p>
+          <div class="impact-metric">
+            <span class="impact-metric-val">30%</span>
+            <span class="impact-metric-label">Less land required</span>
+          </div>
+        </div>
+
+        <!-- Grid Stability -->
+        <div class="impact-card glass-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="impact-icon-wrap">
+            <span class="impact-emoji">⚡</span>
+          </div>
+          <h3 class="impact-title">Grid Stability</h3>
+          <p class="impact-desc">Trackers produce a steady stream of power throughout the early morning and late afternoon, closely matching the times when people actually use the most electricity.</p>
+          <div class="impact-metric">
+            <span class="impact-metric-val">12hrs</span>
+            <span class="impact-metric-label">Extended power generation</span>
+          </div>
+        </div>
+
+        <!-- Carbon Footprint -->
+        <div class="impact-card glass-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="impact-icon-wrap">
+            <span class="impact-emoji">🌎</span>
+          </div>
+          <h3 class="impact-title">Reduced Carbon Footprint</h3>
+          <p class="impact-desc">By maximizing the output of every solar cell manufactured, we improve the overall <strong>carbon offset</strong> of the solar industry by speeding up footprints offset by 30-40%.</p>
+          <div class="impact-metric">
+            <span class="impact-metric-val">40%</span>
+            <span class="impact-metric-label">More clean energy per panel</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carbon Offset & Tree Calculator -->
+      <div class="calculator-card glass-card" data-aos="fade-up">
+        <div class="calc-inputs">
+          <div class="section-header" style="margin-bottom: 12px; text-align: left;">
+            <span class="section-tag" style="margin-left: 0;">Benefits Calculator</span>
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin-top: 4px;">Calculate Your Impact</h3>
+            <p class="section-desc" style="margin-left: 0; font-size: 0.9rem; line-height: 1.4;">Adjust the sliders to estimate the annual environmental offset of a tracking solar installation.</p>
+          </div>
+
+          <div class="calc-input-group">
+            <div class="calc-label-row">
+              <label for="calc-panels">Number of Solar Panels</label>
+              <span class="calc-value-badge" id="val-panels">10</span>
+            </div>
+            <input type="range" id="calc-panels" class="calc-range" min="1" max="100" value="10" />
+          </div>
+
+          <div class="calc-input-group">
+            <div class="calc-label-row">
+              <label for="calc-hours">Daily Sunlight Hours</label>
+              <span class="calc-value-badge" id="val-hours">6.0 hrs</span>
+            </div>
+            <input type="range" id="calc-hours" class="calc-range" min="1" max="12" step="0.5" value="6" />
+          </div>
+
+          <div class="calc-input-group">
+            <span class="calc-label-row" style="margin-bottom: 4px;">System Tracker Type</span>
+            <div class="calc-tabs">
+              <button class="calc-tab-btn" data-type="fixed">Fixed</button>
+              <button class="calc-tab-btn active" data-type="single">Single-Axis</button>
+              <button class="calc-tab-btn" data-type="dual">Dual-Axis</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary); border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 8px;">Estimated Environmental Offsets</h4>
+          
+          <div class="calc-result-item">
+            <div class="calc-result-icon">🌿</div>
+            <div class="calc-result-info">
+              <span class="calc-result-label">CO₂ Offsets Saved</span>
+              <div class="calc-result-value" id="res-co2">0 kg/yr</div>
+            </div>
+          </div>
+
+          <div class="calc-result-item">
+            <div class="calc-result-icon">🔥</div>
+            <div class="calc-result-info">
+              <span class="calc-result-label">Coal Consumption Avoided</span>
+              <div class="calc-result-value" id="res-coal">0 kg/yr</div>
+            </div>
+          </div>
+
+          <div class="calc-result-item">
+            <div class="calc-result-icon">🌳</div>
+            <div class="calc-result-info">
+              <span class="calc-result-label">Equivalent Trees Planted</span>
+              <div class="calc-result-value" id="res-trees">0 trees</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conclusion -->
+      <div class="conclusion-card glass-card" data-aos="fade-up">
+        <div class="conclusion-icon">🌻</div>
+        <h3 class="conclusion-title">The Sunflower Analogy</h3>
+        <p class="conclusion-text">
+          Smart Solar Tracking Systems represent a perfect synergy of environmental science and technology. By simply mimicking nature—much like a <strong>sunflower turns to face the sun</strong>—we can build a more sustainable and energy-abundant world.
+        </p>
+        <div class="conclusion-quote">
+          <span>"</span>
+          <p>Chasing the sun isn't just for flowers anymore — it's the future of clean energy.</p>
+          <span>"</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AGRIVOLTAICS SECTION ===================== -->
+  <section class="section agrivoltaics-section" id="agrivoltaics">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Real-World Application</span>
+        <h2 class="section-title">Smart Solar Tracking in <span class="gradient-text">Agrivoltaics</span></h2>
+        <p class="section-desc">Discover how combining agricultural farming with smart solar trackers optimizes both food production and energy generation.</p>
+        <div class="voice-tour-badge" id="voice-badge-agrivoltaics" onclick="playVoiceSummary('agrivoltaics')">
+          <div class="voice-play-icon">
+            <img src="static/images/solarbot-avatar.png" alt="SolarBot" class="voice-robot-avatar">
+            <div class="voice-bars"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <span class="voice-tour-label">🤖 SolarBot Voice: Agrivoltaics in Maharashtra</span>
+        </div>
+      </div>
+
+      <div class="agri-grid">
+        <div class="agri-content-card glass-card" data-aos="fade-up">
+          <h3 class="agri-subtitle">Co-locating Agriculture & Solar Energy</h3>
+          <p class="agri-text">
+            In highly sunny and arid regions like Maharashtra, India, land use efficiency is paramount. **Agrivoltaics** is the practice of growing agricultural crops directly underneath solar panels. 
+          </p>
+          <p class="agri-text">
+            By integrating **Smart Solar Tracking Systems** into agrivoltaics, panels can dynamically tilt to allow optimal sunlight levels to filter down to the crops underneath during specific times of day, or provide cooling shade during peak mid-day heat.
+          </p>
+          <div class="agri-benefits">
+            <div class="agri-benefit">
+              <span class="benefit-icon">💧</span>
+              <div>
+                <h4>Farm Irrigation Power</h4>
+                <p>The extra electricity generated by tracking panels (up to 40% more) directly powers local micro-irrigation systems, reducing dependency on fossil-fueled grids.</p>
+              </div>
+            </div>
+            <div class="agri-benefit">
+              <span class="benefit-icon">🌱</span>
+              <div>
+                <h4>Crop Protection & Soil Retention</h4>
+                <p>Smart shading reduces crop water evaporation by up to 30%, conserving moisture and improving soil quality in hot climates.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="agri-image-card glass-card" data-aos="fade-up">
+          <img src="static/images/agrivoltaics.jpg" alt="Solar tracking panels installed above agricultural crops in Maharashtra, India with farm irrigation running" class="agri-img hover-tilt">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ADVANCED CHATBOT WIDGET ===================== -->
+  <div class="chatbot-container state-idle" id="chatbot-container">
+    <div class="chatbot-nudge" id="chatbot-nudge" onclick="openSolarBotChat()">
+      <span class="nudge-text" id="nudge-text">Curious about your ROI? Ask me! ☀️</span>
+      <button class="nudge-close" id="nudge-close" onclick="event.stopPropagation(); dismissNudge();" aria-label="Dismiss">×</button>
+    </div>
+    
+    <button class="chatbot-toggle" id="chatbot-toggle" aria-label="Open SolarBot Chat">
+      <img src="static/images/solarbot-avatar.png" alt="SolarBot AI Avatar" class="chatbot-avatar-img">
+      <span class="chatbot-pulse"></span>
+    </button>
+
+    <div class="chatbot-window glass-card" id="chatbot-window">
+      <div class="chatbot-header">
+        <div class="chatbot-avatar">
+          <img src="static/images/solarbot-avatar.png" alt="SolarBot AI" class="chatbot-header-avatar-img">
+        </div>
+        <div class="chatbot-info">
+          <h3>SolarBot AI</h3>
+          <span>EVS Project Guide • Online</span>
+        </div>
+        <div class="chatbot-header-actions">
+          <button class="chatbot-settings-toggle" id="chatbot-settings-toggle" aria-label="Toggle Settings">⚙️</button>
+          <button class="chatbot-close" id="chatbot-close" aria-label="Close Chat">×</button>
+        </div>
+      </div>
+
+      <!-- Quick Reply Pills -->
+      <div class="chatbot-quick-replies" id="chatbot-quick-replies">
+        <button class="quick-chip" onclick="handleQuickChip('Calculate savings & ROI for smart solar tracking')">⚡ Calculate ROI</button>
+        <button class="quick-chip" onclick="handleQuickChip('How does single-axis vs dual-axis tracking compare?')">☀️ Single vs Dual-Axis</button>
+        <button class="quick-chip" onclick="handleQuickChip('Explain LDR sensors, Arduino, and servo motor specs')">🔧 Hardware Specs</button>
+        <button class="quick-chip" onclick="handleQuickChip('How does Agrivoltaics farming work in Maharashtra?')">🌾 Agrivoltaics</button>
+        <button class="quick-chip" onclick="handleQuickChip('How does storm safeguard stow mode protect panels?')">🛡️ Storm Stow Mode</button>
+      </div>
+      
+      <div class="chatbot-settings-panel" id="chatbot-settings-panel">
+        <label for="chatbot-api-key">Gemini API Key</label>
+        <div class="settings-input-wrapper">
+          <input type="password" id="chatbot-api-key" placeholder="Enter Gemini API key...">
+          <button type="button" id="chatbot-save-key-btn">Save</button>
+        </div>
+        <p class="settings-help-text">Saved locally in your browser. Leave empty to use project answers.</p>
+      </div>
+      
+      <div class="chatbot-body" id="chatbot-body">
+        <div class="bot-welcome-card">
+          <img src="static/images/solarbot-avatar.png" alt="SolarBot" class="bot-welcome-img">
+          <h4>Hi! I'm SolarBot 🤖</h4>
+          <p>Your interactive AI assistant for Smart Solar Tracking & Sustainable Energy. Tap a chip above or ask me anything!</p>
+        </div>
+      </div>
+
+      <form class="chatbot-input-area" id="chatbot-form" autocomplete="off">
+        <input type="text" id="chatbot-input" placeholder="Type a message (e.g. ROI, LDR, efficiency...)" aria-label="Type message">
+        <button type="submit" class="chatbot-send-btn" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <svg class="footer-logo-icon glowing-sun" viewBox="0 0 32 32" fill="none" width="28" height="28">
+            <circle cx="16" cy="16" r="6" fill="#FBBF24"/>
+            <g stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round">
+              <line x1="16" y1="4" x2="16" y2="8"/>
+              <line x1="16" y1="24" x2="16" y2="28"/>
+              <line x1="4" y1="16" x2="8" y2="16"/>
+              <line x1="24" y1="16" x2="28" y2="16"/>
+            </g>
+          </svg>
+          <span>SolarTrack — EVS Project</span>
+        </div>
+        <p class="footer-text">Smart Solar Tracking System for Sustainable Energy Generation</p>
+        <div class="footer-divider"></div>
+        <p class="footer-copy">© 2026 — Made for Environmental Studies by Prathamesh Hirugade</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AOS script -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+  <!-- Video / AI Simulation Modal -->
+  <div id="video-modal" class="video-modal-overlay" onclick="if(event.target===this) closeVideoModal()">
+    <div class="video-modal-container">
+      <div class="video-modal-header">
+        <div class="video-modal-title-wrap">
+          <span class="video-modal-badge" id="video-modal-badge">AI Explainer</span>
+          <h3 class="video-modal-title" id="video-modal-title">Single-Axis Solar Tracker</h3>
+        </div>
+        <button class="video-modal-close" id="video-modal-close" onclick="closeVideoModal()" aria-label="Close modal">&times;</button>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="video-modal-tabs">
+        <button class="v-tab-btn active" id="v-tab-video" onclick="switchModalTab('video')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Video Explainer
+        </button>
+        <button class="v-tab-btn" id="v-tab-sim" onclick="switchModalTab('sim')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          Interactive 3D Motion AI
+        </button>
+      </div>
+
+      <div class="video-modal-body">
+        <!-- Video View -->
+        <div id="modal-video-view" class="modal-tab-content active">
+          <div class="video-iframe-wrap">
+            <iframe id="video-modal-iframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <!-- Interactive AI Motion Simulation View -->
+        <div id="modal-sim-view" class="modal-tab-content">
+          <div class="ai-sim-screen" id="ai-sim-screen">
+            <!-- Dynamic SVG AI Animation injected per tracker type -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="video-modal-footer" id="video-modal-footer">
+        <div class="modal-info-stat">
+          <span class="modal-info-label">Efficiency Boost</span>
+          <span class="modal-info-val text-emerald" id="modal-stat-eff">+25% - 30%</span>
+        </div>
+        <div class="modal-info-stat">
+          <span class="modal-info-label">Movement Axis</span>
+          <span class="modal-info-val" id="modal-stat-axis">East ↔ West (Daily)</span>
+        </div>
+        <div class="modal-info-stat">
+          <span class="modal-info-label">Recommended Application</span>
+          <span class="modal-info-val" id="modal-stat-use">Commercial utility-scale solar farms</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded Logic Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // Initialize Animate On Scroll (AOS) Library
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 80
+      });
+
+
+      // ── Navbar ──────────────────
+      const navbar = document.getElementById('navbar');
+      const navToggle = document.getElementById('nav-toggle');
+      const navLinksContainer = document.getElementById('nav-links');
+
+      function handleNavScroll() {
+        navbar.classList.toggle('scrolled', window.scrollY > 60);
+      }
+      window.addEventListener('scroll', handleNavScroll, { passive: true });
+
+      navToggle.addEventListener('click', () => {
+        navToggle.classList.toggle('open');
+        navLinksContainer.classList.toggle('open');
+      });
+
+      // ── Floating particles ──────────────────────────────
+      const particlesContainer = document.getElementById('hero-particles');
+      const particleCount = 20;
+
+      for (let i = 0; i < particleCount; i++) {
+        const p = document.createElement('div');
+        p.classList.add('hero-particle');
+        p.style.left = Math.random() * 100 + '%';
+        p.style.bottom = -(Math.random() * 20) + '%';
+        p.style.animationDelay = Math.random() * 8 + 's';
+        p.style.animationDuration = (6 + Math.random() * 6) + 's';
+        p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+        particlesContainer.appendChild(p);
+      }
+
+      // ── Stat numbers counter animation ──────────────────
+      const statNums = document.querySelectorAll('.hero-stat-num');
+      let statsCounted = false;
+
+      function animateCounters() {
+        if (statsCounted) return;
+        statsCounted = true;
+
+        statNums.forEach(el => {
+          const target = parseInt(el.dataset.count);
+          const duration = 1500;
+          const startTime = performance.now();
+
+          function tick(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(target * eased);
+            if (progress < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      const heroObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounters();
+            heroObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      const heroSection = document.getElementById('hero');
+      if (heroSection) heroObserver.observe(heroSection);
+
+      // ── Interactive Simulation ─────────────────────────
+      const canvas = document.getElementById('sim-canvas');
+      const ctx = canvas.getContext('2d');
+      const slider = document.getElementById('sim-time-slider');
+      const fixedValEl = document.getElementById('sim-fixed-val');
+      const trackingValEl = document.getElementById('sim-tracking-val');
+      const gainValEl = document.getElementById('sim-gain-val');
+
+      // ── Weather Simulator Data & Logic ──────────────────
+      let currentWeather = 'sunny';
+      const weatherData = {
+        'sunny': {
+          title: 'Optimal Direct Sunlight Mode',
+          desc: 'LDR sensors detect high direct beam radiation. Servos actively maintain a 90° perpendicular angle with peak 1000 W/m² irradiance.',
+          icon: '☀️',
+          irr: '1000 W/m²',
+          mode: 'Active Tracking',
+          irrFactor: 1.0,
+          windSpeed: '12 km/h'
+        },
+        'cloudy': {
+          title: 'Diffuse Radiation Adaptation Mode',
+          desc: 'Thick cloud cover scatters direct rays. LDR averaging algorithm adjusts panel to catch diffuse ambient light across the hemisphere.',
+          icon: '⛅',
+          irr: '550 W/m²',
+          mode: 'Diffuse Mode',
+          irrFactor: 0.55,
+          windSpeed: '24 km/h'
+        },
+        'storm': {
+          title: '🛡️ Gale Wind Safeguard: Stow Mode Activated',
+          desc: 'High wind velocity detected (>65 km/h). Smart tracker automatically overrides sun tracking and flattens panel to 0° horizontal to prevent motor and structural damage.',
+          icon: '⛈️',
+          irr: '180 W/m²',
+          mode: 'Safe 0° Stow',
+          irrFactor: 0.20,
+          windSpeed: '82 km/h (Gale)'
+        },
+        'dust': {
+          title: '🧹 Self-Cleaning Angle: Dust Shedding Mode',
+          desc: 'Dust & sand accumulation alert. Actuators tilt panels to steep 60° angle to shed particulate matter and maximize rainwash cleaning efficiency.',
+          icon: '🏜️',
+          irr: '720 W/m²',
+          mode: 'Clean 60° Tilt',
+          irrFactor: 0.72,
+          windSpeed: '35 km/h'
+        }
+      };
+
+      function setWeatherCondition(weather) {
+        if (!weatherData[weather]) return;
+        currentWeather = weather;
+
+        // Update active preset buttons
+        document.querySelectorAll('.weather-btn').forEach(btn => {
+          if (btn.getAttribute('data-weather') === weather) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+
+        // Update banner text & telemetry
+        const data = weatherData[weather];
+        const wsIcon = document.getElementById('ws-icon');
+        const wsTitle = document.getElementById('ws-title');
+        const wsDesc = document.getElementById('ws-desc');
+        const wsIrr = document.getElementById('ws-irr');
+        const wsMode = document.getElementById('ws-mode');
+
+        if (wsIcon) wsIcon.textContent = data.icon;
+        if (wsTitle) wsTitle.textContent = data.title;
+        if (wsDesc) wsDesc.textContent = data.desc;
+        if (wsIrr) wsIrr.textContent = data.irr;
+        if (wsMode) wsMode.textContent = data.mode;
+
+        // Redraw simulation canvas with new weather properties
+        drawSim(parseFloat(slider.value));
+      }
+      window.setWeatherCondition = setWeatherCondition;
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return; // Skip if hidden
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+        canvas.style.width = rect.width + 'px';
+        canvas.style.height = rect.height + 'px';
+        drawSim(parseFloat(slider.value));
+      }
+
+      function drawSim(timePercent) {
+        const W = canvas.getBoundingClientRect().width;
+        const H = canvas.getBoundingClientRect().height;
+        if (W === 0 || H === 0) return; // Skip if hidden
+        const bodyStyles = getComputedStyle(document.body);
+        const wInfo = weatherData[currentWeather] || weatherData['sunny'];
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Sky colors according to time and weather
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+        const t = timePercent / 100;
+
+        if (currentWeather === 'storm') {
+          skyGrad.addColorStop(0, '#0f172a');
+          skyGrad.addColorStop(0.7, '#1e293b');
+          skyGrad.addColorStop(1, '#334155');
+        } else if (currentWeather === 'dust') {
+          skyGrad.addColorStop(0, '#78350f');
+          skyGrad.addColorStop(0.5, '#b45309');
+          skyGrad.addColorStop(1, '#d97706');
+        } else if (currentWeather === 'cloudy') {
+          skyGrad.addColorStop(0, '#334155');
+          skyGrad.addColorStop(0.6, '#64748b');
+          skyGrad.addColorStop(1, '#94a3b8');
+        } else {
+          // Sunny
+          if (t < 0.2) { skyGrad.addColorStop(0, '#1a1a3e'); skyGrad.addColorStop(1, '#2d1b4e'); }
+          else if (t < 0.4) { skyGrad.addColorStop(0, '#1e3a5f'); skyGrad.addColorStop(1, '#4a6741'); }
+          else if (t < 0.6) { skyGrad.addColorStop(0, '#1e3a5f'); skyGrad.addColorStop(1, '#2d5a27'); }
+          else if (t < 0.8) { skyGrad.addColorStop(0, '#2d1b4e'); skyGrad.addColorStop(1, '#5a3e1b'); }
+          else { skyGrad.addColorStop(0, '#1a1a3e'); skyGrad.addColorStop(1, '#3e1a1a'); }
+        }
+        
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Sun position
+        const sunRadius = Math.min(W, H) * 0.06;
+        const arcCenterX = W / 2;
+        const arcCenterY = H * 0.85;
+        const arcRadiusX = W * 0.42;
+        const arcRadiusY = H * 0.72;
+        const angle = Math.PI + t * Math.PI;
+        const sunX = arcCenterX + arcRadiusX * Math.cos(angle);
+        const sunY = arcCenterY + arcRadiusY * Math.sin(angle);
+
+        // Sun Glow
+        const glowOpacity = currentWeather === 'sunny' ? 0.35 : (currentWeather === 'cloudy' ? 0.15 : (currentWeather === 'dust' ? 0.2 : 0.05));
+        const glowGrad = ctx.createRadialGradient(sunX, sunY, sunRadius * 0.5, sunX, sunY, sunRadius * 5);
+        glowGrad.addColorStop(0, `rgba(251, 191, 36, ${glowOpacity})`);
+        glowGrad.addColorStop(0.5, `rgba(249, 115, 22, ${glowOpacity * 0.4})`);
+        glowGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        ctx.fillStyle = glowGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Sun Body
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunRadius, 0, Math.PI * 2);
+        ctx.fillStyle = currentWeather === 'storm' ? '#94A3B8' : (currentWeather === 'dust' ? '#F59E0B' : '#FBBF24');
+        ctx.fill();
+
+        // Cloud & Weather overlays
+        if (currentWeather === 'cloudy') {
+          ctx.fillStyle = 'rgba(241, 245, 249, 0.45)';
+          for (let i = 0; i < 4; i++) {
+            ctx.beginPath();
+            ctx.arc(W * 0.25 + i * (W * 0.2), H * 0.25 + (i % 2) * 20, 45, 0, Math.PI * 2);
+            ctx.arc(W * 0.29 + i * (W * 0.2), H * 0.2 + (i % 2) * 20, 60, 0, Math.PI * 2);
+            ctx.arc(W * 0.35 + i * (W * 0.2), H * 0.25 + (i % 2) * 20, 40, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (currentWeather === 'storm') {
+          // Rain lines
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
+          ctx.lineWidth = 1.5;
+          for (let i = 0; i < 35; i++) {
+            const rx = (i * 24 + timePercent * 15) % W;
+            const ry = (i * 37) % (H * 0.75);
+            ctx.beginPath();
+            ctx.moveTo(rx, ry);
+            ctx.lineTo(rx - 8, ry + 24);
+            ctx.stroke();
+          }
+          // Wind indicator
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.9)';
+          ctx.font = 'bold 12px Outfit, sans-serif';
+          ctx.fillText('💨 82 km/h WIND DETECTED — SAFE STOW MODE (0°)', W / 2, 30);
+        } else if (currentWeather === 'dust') {
+          // Dust particles
+          ctx.fillStyle = 'rgba(217, 119, 6, 0.25)';
+          for (let i = 0; i < 40; i++) {
+            ctx.beginPath();
+            ctx.arc((i * 31 + timePercent * 10) % W, (i * 47) % (H * 0.75), 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#D97706';
+          ctx.font = 'bold 12px Outfit, sans-serif';
+          ctx.fillText('🧹 DUST SHEDDING ANGLE ACTIVE (60° TILT)', W / 2, 30);
+        }
+
+        // Ground
+        const groundY = H * 0.75;
+        const groundGrad = ctx.createLinearGradient(0, groundY, 0, H);
+        const groundC1 = bodyStyles.getPropertyValue('--ground-bg-1').trim() || '#A7F3D0';
+        const groundC2 = bodyStyles.getPropertyValue('--ground-bg-2').trim() || '#34D399';
+        groundGrad.addColorStop(0, groundC1);
+        groundGrad.addColorStop(1, groundC2);
+        ctx.fillStyle = groundGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.quadraticCurveTo(W * 0.15, groundY - 15, W * 0.3, groundY);
+        ctx.quadraticCurveTo(W * 0.45, groundY + 10, W * 0.55, groundY - 5);
+        ctx.quadraticCurveTo(W * 0.7, groundY - 20, W * 0.85, groundY);
+        ctx.quadraticCurveTo(W * 0.95, groundY + 5, W, groundY);
+        ctx.lineTo(W, H);
+        ctx.lineTo(0, H);
+        ctx.closePath();
+        ctx.fill();
+
+        const panelBaseY = groundY + 5;
+        const fixedPanelX = W * 0.3;
+        const trackingPanelX = W * 0.7;
+        const panelWidth = Math.min(W * 0.12, 80);
+        const panelHeight = panelWidth * 0.15;
+        const poleHeight = panelWidth * 0.4;
+        const pivotY = panelBaseY - poleHeight;
+
+        // Angle math
+        const sunAngleFixed = Math.atan2(sunY - pivotY, sunX - fixedPanelX);
+        const sunAngleTracking = Math.atan2(sunY - pivotY, sunX - trackingPanelX);
+        const fixedAngle = -Math.PI / 8;
+
+        let trackingAngle;
+        if (currentWeather === 'storm') {
+          // Safeguard: Horizontal flat 0° stow
+          trackingAngle = 0;
+        } else if (currentWeather === 'dust') {
+          // Safeguard: Steep 60° tilt for shedding dust
+          trackingAngle = -Math.PI / 3;
+        } else {
+          // Standard solar tracking
+          trackingAngle = sunAngleTracking + Math.PI / 2;
+        }
+
+        // Light rays
+        if (sunY < groundY && currentWeather !== 'storm') {
+          ctx.save();
+          ctx.globalAlpha = currentWeather === 'sunny' ? 0.2 : 0.08;
+          ctx.strokeStyle = '#FBBF24';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath(); ctx.moveTo(sunX, sunY); ctx.lineTo(fixedPanelX, pivotY); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(sunX, sunY); ctx.lineTo(trackingPanelX, pivotY); ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw Panel function
+        function drawPanel(x, y, angle, label, isTracking) {
+          const pivotX = x;
+          const poleC = bodyStyles.getPropertyValue('--canvas-pole-color').trim() || '#64748B';
+          
+          // Pole
+          ctx.strokeStyle = isTracking ? '#FBBF24' : poleC;
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(pivotX, pivotY); ctx.stroke();
+
+          // Joint
+          ctx.beginPath(); ctx.arc(pivotX, pivotY, 4, 0, Math.PI * 2);
+          ctx.fillStyle = isTracking ? '#FBBF24' : poleC;
+          ctx.fill();
+
+          // Plate
+          ctx.save();
+          ctx.translate(pivotX, pivotY);
+          ctx.rotate(angle);
+          
+          const panelGrad = ctx.createLinearGradient(-panelWidth / 2, 0, panelWidth / 2, 0);
+          if (isTracking) {
+            if (currentWeather === 'storm') {
+              panelGrad.addColorStop(0, '#EF4444'); panelGrad.addColorStop(1, '#DC2626');
+            } else {
+              panelGrad.addColorStop(0, '#1E3A5F'); panelGrad.addColorStop(1, '#2563EB');
+            }
+          } else {
+            panelGrad.addColorStop(0, '#1E293B'); panelGrad.addColorStop(1, '#334155');
+          }
+          
+          ctx.fillStyle = panelGrad;
+          ctx.fillRect(-panelWidth / 2, -panelHeight / 2, panelWidth, panelHeight);
+          ctx.restore();
+
+          // Label
+          const labelC = bodyStyles.getPropertyValue('--canvas-label-color').trim() || '#0F2D24';
+          ctx.fillStyle = labelC;
+          ctx.font = `600 ${Math.max(11, W * 0.014)}px Outfit, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText(label, x, y + 22);
+        }
+
+        const trackLabel = currentWeather === 'storm' ? '🛡️ Stow Mode (0°)' : (currentWeather === 'dust' ? '🧹 Clean Tilt (60°)' : '🔄 Tracking Panel');
+        drawPanel(fixedPanelX, panelBaseY, fixedAngle, '🔒 Fixed Panel', false);
+        drawPanel(trackingPanelX, panelBaseY, trackingAngle, trackLabel, true);
+
+        // Efficiency with weather irradiance scaling
+        function calcEfficiency(panelAngle, panelX) {
+          const dx = sunX - panelX;
+          const dy = sunY - pivotY;
+          const sunAngle = Math.atan2(dy, dx);
+          const normalAngle = panelAngle - Math.PI / 2;
+          let diff = Math.abs(sunAngle - normalAngle);
+          if (diff > Math.PI) diff = 2 * Math.PI - diff;
+          let eff = Math.cos(diff);
+          if (eff < 0 || sunY >= groundY) eff = 0;
+          return Math.round(eff * 100 * wInfo.irrFactor);
+        }
+
+        const fixedEff = calcEfficiency(fixedAngle, fixedPanelX);
+        const trackingEff = calcEfficiency(trackingAngle, trackingPanelX);
+        const gain = trackingEff - fixedEff;
+
+        fixedValEl.innerHTML = `${fixedEff}<small>%</small>`;
+        trackingValEl.innerHTML = `${trackingEff}<small>%</small>`;
+        gainValEl.innerHTML = `+${gain >= 0 ? gain : 0}<small>%</small>`;
+      }
+
+      slider.addEventListener('input', () => drawSim(parseFloat(slider.value)));
+
+      // Drag / Swipe handlers
+      let isDragging = false;
+      canvas.addEventListener('mousedown', () => isDragging = true);
+      canvas.addEventListener('mouseup', () => isDragging = false);
+      canvas.addEventListener('mouseleave', () => isDragging = false);
+      canvas.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const rect = canvas.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        slider.value = pct;
+        drawSim(pct);
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      setTimeout(resizeCanvas, 100);
+
+      // ── Theme Toggle Logic ──────────────────────────────
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const savedTheme = localStorage.getItem('solartrack_theme') || 'light';
+      if (savedTheme === 'dark') {
+        document.body.classList.add('dark-theme');
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-theme');
+        const isDark = document.body.classList.contains('dark-theme');
+        localStorage.setItem('solartrack_theme', isDark ? 'dark' : 'light');
+        resizeCanvas();
+      });
+
+      // ── Advanced Chatbot Logic & State Management ───────
+      const chatbotContainer = document.getElementById('chatbot-container');
+      const chatbotToggle = document.getElementById('chatbot-toggle');
+      const chatbotWindow = document.getElementById('chatbot-window');
+      const chatbotClose = document.getElementById('chatbot-close');
+      const chatbotForm = document.getElementById('chatbot-form');
+      const chatbotInput = document.getElementById('chatbot-input');
+      const chatbotBody = document.getElementById('chatbot-body');
+      const chatbotNudge = document.getElementById('chatbot-nudge');
+      const nudgeText = document.getElementById('nudge-text');
+      
+      const settingsToggle = document.getElementById('chatbot-settings-toggle');
+      const settingsPanel = document.getElementById('chatbot-settings-panel');
+      const apiKeyInput = document.getElementById('chatbot-api-key');
+      const saveKeyBtn = document.getElementById('chatbot-save-key-btn');
+
+      let savedApiKey = localStorage.getItem('solartrack_gemini_key') || '';
+      if (savedApiKey) apiKeyInput.value = savedApiKey;
+
+      function setBotState(state) {
+        if (!chatbotContainer) return;
+        chatbotContainer.classList.remove('state-idle', 'state-processing', 'state-speaking');
+        chatbotContainer.classList.add(`state-${state}`);
+      }
+      window.setBotState = setBotState;
+
+      function openSolarBotChat() {
+        if (chatbotWindow) chatbotWindow.classList.add('open');
+        if (chatbotNudge) chatbotNudge.classList.remove('active');
+        if (chatbotInput) chatbotInput.focus();
+      }
+      window.openSolarBotChat = openSolarBotChat;
+
+      function dismissNudge() {
+        if (chatbotNudge) chatbotNudge.classList.remove('active');
+      }
+      window.dismissNudge = dismissNudge;
+
+      // Proactive Nudge Controller
+      const nudgeMessages = [
+        "Curious about your Solar ROI? Ask me! ☀️",
+        "Want to see how dual-axis tracking saves 40%? 💡",
+        "Need Arduino hardware specs & wiring? 🤖",
+        "Ask about Agrivoltaics crop farming! 🌾",
+        "See how Gale Wind Stow Mode safeguards panels! 🛡️"
+      ];
+      let nudgeIdx = 0;
+
+      setTimeout(() => {
+        if (!chatbotWindow.classList.contains('open') && chatbotNudge) {
+          chatbotNudge.classList.add('active');
+        }
+      }, 3500);
+
+      setInterval(() => {
+        if (!chatbotWindow.classList.contains('open') && chatbotNudge && chatbotNudge.classList.contains('active')) {
+          nudgeIdx = (nudgeIdx + 1) % nudgeMessages.length;
+          nudgeText.style.opacity = '0';
+          setTimeout(() => {
+            nudgeText.textContent = nudgeMessages[nudgeIdx];
+            nudgeText.style.opacity = '1';
+          }, 300);
+        }
+      }, 8000);
+
+      chatbotToggle.addEventListener('click', () => {
+        chatbotWindow.classList.toggle('open');
+        if (chatbotWindow.classList.contains('open')) {
+          dismissNudge();
+          chatbotInput.focus();
+        }
+      });
+
+      chatbotClose.addEventListener('click', () => {
+        chatbotWindow.classList.remove('open');
+        settingsPanel.classList.remove('open');
+      });
+
+      settingsToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        settingsPanel.classList.toggle('open');
+      });
+
+      saveKeyBtn.addEventListener('click', () => {
+        const enteredKey = apiKeyInput.value.trim();
+        localStorage.setItem('solartrack_gemini_key', enteredKey);
+        savedApiKey = enteredKey;
+        settingsPanel.classList.remove('open');
+        appendMessage(enteredKey ? "🔑 **System:** API Key saved! Live Gemini mode active." : "🔑 **System:** API Key cleared. Local mode active.", "bot");
+      });
+
+      function appendMessage(text, sender) {
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('chat-message', `${sender}-message`);
+        messageDiv.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                                   .replace(/\n• /g, '<br>• ')
+                                   .replace(/\n\d+\. /g, m => '<br>' + m.trim() + ' ');
+        chatbotBody.appendChild(messageDiv);
+        chatbotBody.scrollTop = chatbotBody.scrollHeight;
+      }
+
+      function getOfflineResponse(userMsg) {
+        const msg = userMsg.toLowerCase().trim();
+        if (msg.includes('roi') || msg.includes('saving') || msg.includes('cost') || msg.includes('payback') || msg.includes('calculate')) {
+          return "☀️ **Solar ROI & Payback Analysis**:\n\n• **Energy Yield Gain**: Dual-axis trackers generate **+35% to +40%** more kWh annually than fixed arrays.\n• **Land Savings**: Requires **30% less land** for identical megawatt capacity.\n• **Payback Period**: Reduced by **2.2 years** due to extended morning and late-afternoon peak electricity harvesting at top utility rates!";
+        }
+        if (msg.includes('how it works') || msg.includes('mechanism') || msg.includes('hardware') || msg.includes('arduino') || msg.includes('sensor') || msg.includes('ldr') || msg.includes('motor') || msg.includes('spec')) {
+          return "🔧 **Hardware Architecture & Mechanism**:\n\n1. **Sensors**: 4x Light Dependent Resistors (LDRs) arranged in cross-quadrants with divider shields.\n2. **Microcontroller**: Arduino UNO / Nano sampling ADC analog differential voltages.\n3. **Actuation**: Metal-gear servo motors (MG996R) adjusting Azimuth (0°–180°) and Altitude (15°–75°).\n4. **Algorithm**: Error threshold differential tracking with 5-second hysteresis to eliminate motor chatter.";
+        }
+        if (msg.includes('efficiency') || msg.includes('increase') || msg.includes('yield') || msg.includes('output') || msg.includes('gain') || msg.includes('single') || msg.includes('dual') || msg.includes('compare')) {
+          return "📊 **Tracker Comparison Matrix**:\n\n• **Fixed Tilt (0-Axis)**: Baseline (0% gain), static angle, prone to off-peak cosine loss.\n• **Single-Axis (1-Axis)**: Rotates East ↔ West, delivers **+25% to 30%** extra energy.\n• **Dual-Axis (2-Axis)**: Full 3D tracking (East ↔ West + North ↔ South), delivers **+35% to 40%** peak energy output!";
+        }
+        if (msg.includes('environment') || msg.includes('carbon') || msg.includes('land') || msg.includes('grid') || msg.includes('co2') || msg.includes('footprint') || msg.includes('sustainable')) {
+          return "🌿 **Environmental Impact Summary**:\n\n1. **Carbon Offset**: Offsets **1,850 kg CO₂ per kW** installed over lifecycle.\n2. **Grid Balance**: Flattens the 'duck curve' by supplying steady solar generation during high 8-10 AM and 4-6 PM grid demand peaks.\n3. **Land Efficiency**: 30% reduction in land footprint preserves local biodiversity.";
+        }
+        if (msg.includes('agri') || msg.includes('farm') || msg.includes('irrigation') || msg.includes('pump') || msg.includes('crop') || msg.includes('maharashtra') || msg.includes('india')) {
+          return "🌾 **Agrivoltaics in Maharashtra, India**:\n\n• Dual-land synergy: Co-locating crops (onions, tomatoes, leafy greens) directly under tracking panels.\n• Shading reduces soil evaporation by **30%**, saving groundwater.\n• Solar electricity generated directly powers **micro-irrigation and drip pumps**!";
+        }
+        if (msg.includes('storm') || msg.includes('wind') || msg.includes('stow') || msg.includes('dust') || msg.includes('safeguard')) {
+          return "🛡️ **Smart Mechanical Safeguards**:\n\n• **Gale Wind Stow Mode**: When wind speeds exceed 65 km/h, tracker rotates panel flat to **0° horizontal** to eliminate wind drag and prevent torque failure.\n• **Dust Shedding Angle**: Panel tilts to **60° steep angle** to shake off sand and optimize natural rainwash cleaning!";
+        }
+        if (msg.includes('hello') || msg.includes('hi') || msg.includes('hey') || msg.includes('greetings')) {
+          return "Hello! I'm **SolarBot 🤖**. I'm here to assist you with Smart Solar Tracking, engineering hardware, ROI calculations, and Environmental Studies!";
+        }
+        return null;
+      }
+
+      async function processUserMessage(userText) {
+        appendMessage(userText, 'user');
+        chatbotInput.value = '';
+
+        // Dynamic State -> Warm Solar Processing
+        setBotState('processing');
+
+        const typingIndicator = document.createElement('div');
+        typingIndicator.classList.add('typing-indicator');
+        typingIndicator.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+        chatbotBody.appendChild(typingIndicator);
+        chatbotBody.scrollTop = chatbotBody.scrollHeight;
+
+        if (!savedApiKey) {
+          const offlineResp = getOfflineResponse(userText);
+          if (offlineResp) {
+            setTimeout(() => {
+              typingIndicator.remove();
+              appendMessage(offlineResp, 'bot');
+              setBotState('idle');
+            }, 600 + Math.random() * 300);
+            return;
+          }
+        }
+
+        try {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: userText, apiKey: savedApiKey })
+          });
+          const data = await res.json();
+          typingIndicator.remove();
+          appendMessage(data.response || "Something went wrong.", 'bot');
+          setBotState('idle');
+        } catch {
+          typingIndicator.remove();
+          const offlineResp = getOfflineResponse(userText);
+          appendMessage(offlineResp || "I'm **SolarBot**, specialized strictly in Smart Solar Tracking Systems and renewable energy! Try asking me about LDR sensors, ROI calculations, efficiency gains, environmental benefits, or Agrivoltaics in Maharashtra.", 'bot');
+          setBotState('idle');
+        }
+      }
+
+      chatbotForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const userText = chatbotInput.value.trim();
+        if (!userText) return;
+        processUserMessage(userText);
+      });
+
+      function handleQuickChip(query) {
+        processUserMessage(query);
+      }
+      window.handleQuickChip = handleQuickChip;
+
+      // ── Interactive Components Logic ───────────────────
+      const componentsData = {
+        'comp-panel': {
+          title: 'Solar Panel',
+          subtitle: 'Energy Generation Unit',
+          purpose: 'Converts sunlight into electrical energy.',
+          role: 'Provides the electrical energy generated from sunlight.',
+          signalPaths: ['active-shaft-servo-panel'],
+          elementsToShow: ['sun-rays']
+        },
+        'comp-ldr': {
+          title: 'LDR Sensor',
+          subtitle: 'Light Intensity Detector',
+          purpose: 'Detects the intensity of light.',
+          role: 'Helps determine the direction of maximum sunlight so the panel can track the sun.',
+          signalPaths: ['active-wire-ldr-left', 'active-wire-ldr-right'],
+          elementsToShow: ['ldr-rays']
+        },
+        'comp-servo': {
+          title: 'Servo Motor',
+          subtitle: 'Position Actuator',
+          purpose: 'Controls the physical movement/rotation of the solar panel.',
+          role: 'Rotates the panel according to the signals received from the Arduino.',
+          signalPaths: ['active-wire-arduino-servo', 'active-shaft-servo-panel']
+        },
+        'comp-arduino': {
+          title: 'Arduino UNO',
+          subtitle: 'Microcontroller Brain',
+          purpose: 'Acts as the main controller.',
+          role: 'Reads the LDR sensor values, processes the data, and controls the servo motor.',
+          signalPaths: ['active-wire-ldr-left', 'active-wire-ldr-right', 'active-wire-arduino-servo']
+        }
+      };
+
+      const svgEl = document.querySelector('.solar-system-svg');
+      const interactiveParts = document.querySelectorAll('.interactive-part');
+      const labelTriggers = document.querySelectorAll('.svg-label-trigger');
+      const detailsCard = document.getElementById('details-card');
+
+      const defaultDetailsHTML = `
+        <div class="details-content-wrapper">
+          <div>
+            <div class="details-header">
+              <div class="details-title-wrap">
+                <span class="details-subtitle">System Overview</span>
+                <h3>Solar Tracker Anatomy</h3>
+              </div>
+            </div>
+            <div class="details-body">
+              <div class="details-section">
+                <div class="details-section-title">Description</div>
+                <div class="details-section-body">
+                  Click on any component in the engineering diagram (like the Solar Panel, LDR Sensors, Servo Motor, or Arduino UNO) to view its purpose, functional role, and real-time connectivity within the overall tracking system.
+                </div>
+              </div>
+              <div class="details-section">
+                <div class="details-section-title">How Interactivity Works</div>
+                <div class="details-section-body">
+                  Hovering over a component highlights it visually. Clicking updates this card dynamically and simulates signal flow wires in the schematic, showing how data and power transfer across the device.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="details-footer">
+            <div class="flow-chart-title">Component Relationship Flow</div>
+            <div class="flow-chart">
+              <div class="flow-node" data-flow="comp-ldr">LDR Sensors</div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node" data-flow="comp-arduino">Arduino UNO</div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node" data-flow="comp-servo">Servo Motor</div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node" data-flow="comp-panel">Panel Position</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      function selectComponent(compId) {
+        if (!compId || !componentsData[compId]) {
+          resetComponents();
+          return;
+        }
+
+        const data = componentsData[compId];
+
+        // 1. Highlight clicked component, dim rest
+        svgEl.classList.add('has-active');
+        interactiveParts.forEach(part => {
+          if (part.id === compId) {
+            part.classList.add('active');
+          } else {
+            part.classList.remove('active');
+          }
+        });
+
+        // 2. Highlight matching label trigger
+        labelTriggers.forEach(trigger => {
+          if (trigger.getAttribute('data-target') === compId) {
+            trigger.classList.add('active');
+          } else {
+            trigger.classList.remove('active');
+          }
+        });
+
+        // 3. Reset and animate SVG signal paths and toggle elements
+        document.querySelectorAll('.signal-path').forEach(path => {
+          path.classList.remove('active-signal');
+        });
+
+        // Reset toggle elements (rays)
+        const ldrRays = document.getElementById('ldr-rays');
+        const sunRays = document.getElementById('sun-rays');
+        if (ldrRays) ldrRays.style.opacity = '0';
+        if (sunRays) sunRays.style.opacity = '0';
+
+        if (data.signalPaths) {
+          data.signalPaths.forEach(pathId => {
+            const p = document.getElementById(pathId);
+            if (p) p.classList.add('active-signal');
+          });
+        }
+
+        if (data.elementsToShow) {
+          data.elementsToShow.forEach(elemId => {
+            const el = document.getElementById(elemId);
+            if (el) el.style.opacity = '1';
+          });
+        }
+
+        // 4. Update the Details Panel HTML
+        detailsCard.innerHTML = `
+          <div class="details-content-wrapper">
+            <div>
+              <div class="details-header">
+                <div class="details-title-wrap">
+                  <span class="details-subtitle">${data.subtitle}</span>
+                  <h3>${data.title}</h3>
+                </div>
+                <button class="details-close-btn" id="details-close" aria-label="Reset view">✕</button>
+              </div>
+              <div class="details-body">
+                <div class="details-section">
+                  <div class="details-section-title">Purpose</div>
+                  <div class="details-section-body">${data.purpose}</div>
+                </div>
+                <div class="details-section">
+                  <div class="details-section-title">Role in the System</div>
+                  <div class="details-section-body">${data.role}</div>
+                </div>
+              </div>
+            </div>
+            <div class="details-footer">
+              <div class="flow-chart-title">Component Relationship Flow</div>
+              <div class="flow-chart">
+                <div class="flow-node ${compId === 'comp-ldr' ? 'active-node' : ''}" data-flow="comp-ldr">LDR Sensors</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node ${compId === 'comp-arduino' ? 'active-node' : ''}" data-flow="comp-arduino">Arduino UNO</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node ${compId === 'comp-servo' ? 'active-node' : ''}" data-flow="comp-servo">Servo Motor</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node ${compId === 'comp-panel' ? 'active-node' : ''}" data-flow="comp-panel">Panel Position</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Attach event listener for the dynamic close button
+        document.getElementById('details-close').addEventListener('click', (e) => {
+          e.stopPropagation();
+          resetComponents();
+        });
+      }
+
+      function resetComponents() {
+        // Clear SVG active classes
+        svgEl.classList.remove('has-active');
+        interactiveParts.forEach(part => part.classList.remove('active'));
+        labelTriggers.forEach(trigger => trigger.classList.remove('active'));
+
+        // Reset signal paths & rays
+        document.querySelectorAll('.signal-path').forEach(path => path.classList.remove('active-signal'));
+        const ldrRays = document.getElementById('ldr-rays');
+        const sunRays = document.getElementById('sun-rays');
+        if (ldrRays) ldrRays.style.opacity = '0';
+        if (sunRays) sunRays.style.opacity = '0';
+
+        // Revert card content
+        detailsCard.innerHTML = defaultDetailsHTML;
+      }
+
+      // Add click handlers on SVG shapes
+      interactiveParts.forEach(part => {
+        part.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectComponent(part.id);
+        });
+
+        // Add keyboard trigger for accessibility
+        part.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectComponent(part.id);
+          }
+        });
+      });
+
+      // Add click handlers on text labels
+      labelTriggers.forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const target = trigger.getAttribute('data-target');
+          selectComponent(target);
+        });
+      });
+
+      // Clicking outside components in the SVG or wrapper resets it
+      document.querySelector('.components-wrapper').addEventListener('click', (e) => {
+        if (!e.target.closest('.interactive-part') && !e.target.closest('.svg-label-trigger') && !e.target.closest('#details-card')) {
+          resetComponents();
+        }
+      });
+
+      // ── Carbon Offset Calculator Logic ──────────────────
+      const panelsInput = document.getElementById('calc-panels');
+      const hoursInput = document.getElementById('calc-hours');
+      const valPanels = document.getElementById('val-panels');
+      const valHours = document.getElementById('val-hours');
+      const tabBtns = document.querySelectorAll('.calc-tab-btn');
+      
+      const resCO2 = document.getElementById('res-co2');
+      const resCoal = document.getElementById('res-coal');
+      const resTrees = document.getElementById('res-trees');
+
+      let currentTrackerType = 'single'; // Default: Single-Axis
+
+      // Event listener for inputs
+      if (panelsInput && hoursInput) {
+        panelsInput.addEventListener('input', () => {
+          if (valPanels) valPanels.textContent = panelsInput.value;
+          calculateOffsets();
+        });
+
+        hoursInput.addEventListener('input', () => {
+          if (valHours) valHours.textContent = parseFloat(hoursInput.value).toFixed(1) + ' hrs';
+          calculateOffsets();
+        });
+      }
+
+      // Event listener for tracker type tabs
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentTrackerType = btn.getAttribute('data-type');
+          calculateOffsets();
+        });
+      });
+
+      function calculateOffsets() {
+        const panels = parseInt(panelsInput.value, 10);
+        const hours = parseFloat(hoursInput.value);
+
+        // Power generated = panels * 400W (0.4 kW) * hours/day * 365 days
+        const baselineEnergy = panels * 0.4 * hours * 365;
+
+        // Efficiency multipliers
+        let multiplier = 1.0;
+        if (currentTrackerType === 'single') multiplier = 1.30;
+        else if (currentTrackerType === 'dual') multiplier = 1.40;
+
+        const totalEnergy = baselineEnergy * multiplier;
+
+        // CO2 factor = 0.7 kg / kWh
+        const co2Saved = totalEnergy * 0.7;
+
+        // Coal factor = 0.45 kg / kWh
+        const coalSaved = totalEnergy * 0.45;
+
+        // Trees = CO2 saved / 22 kg/tree/year
+        const treesEquivalent = co2Saved / 22;
+
+        // Update the UI with animated counters
+        animateValue(resCO2, co2Saved, ' kg/yr');
+        animateValue(resCoal, coalSaved, ' kg/yr');
+        animateValue(resTrees, treesEquivalent, ' trees', 1);
+      }
+
+      function animateValue(element, targetValue, suffix = '', decimals = 0) {
+        if (!element) return;
+        
+        const duration = 400; // ms
+        const startValue = parseFloat(element.innerText.replace(/[^0-9.]/g, '')) || 0;
+        const startTime = performance.now();
+
+        function update(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          
+          // Ease out quad
+          const easeProgress = progress * (2 - progress);
+          const currentValue = startValue + (targetValue - startValue) * easeProgress;
+
+          if (decimals > 0) {
+            element.innerHTML = `${currentValue.toFixed(decimals)}<span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-left: 2px;">${suffix}</span>`;
+          } else {
+            element.innerHTML = `${Math.round(currentValue).toLocaleString()}<span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-left: 2px;">${suffix}</span>`;
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          }
+        }
+        
+        requestAnimationFrame(update);
+      }
+
+      // Initial calculation
+      calculateOffsets();
+
+      // ── Tabbed SPA View Switcher Logic ──────────────────
+      const pageGroups = {
+        'hero': ['#hero', '#intro'],
+        'how-it-works': ['#how-it-works', '#interactive-components', '#simulation'],
+        'types': ['#types'],
+        'impact': ['#impact'],
+        'agrivoltaics': ['#agrivoltaics']
+      };
+
+      function resolvePageKey(hash) {
+        if (!hash) return 'hero';
+        const targetId = '#' + hash;
+        for (const [key, selectors] of Object.entries(pageGroups)) {
+          if (selectors.includes(targetId)) {
+            return key;
+          }
+        }
+        return 'hero';
+      }
+
+      function showPage(pageKey) {
+        if (!pageGroups[pageKey]) pageKey = 'hero';
+
+        // 1. Hide all pages by adding .hidden-page
+        Object.keys(pageGroups).forEach(key => {
+          pageGroups[key].forEach(selector => {
+            const el = document.querySelector(selector);
+            if (el) el.classList.add('hidden-page');
+          });
+        });
+
+        // 2. Reveal active page
+        pageGroups[pageKey].forEach(selector => {
+          const el = document.querySelector(selector);
+          if (el) el.classList.remove('hidden-page');
+        });
+
+        // 3. Highlight active nav link
+        document.querySelectorAll('.nav-link').forEach(link => {
+          const href = (link.getAttribute('href') || '').replace('#', '');
+          const targetKey = href === 'hero' ? 'hero' : href;
+          
+          if (targetKey === pageKey) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+
+        // 4. Update browser URL cleanly
+        try {
+          if (window.location.hash !== '#' + pageKey) {
+            history.pushState(null, '', '#' + pageKey);
+          }
+        } catch (e) {}
+
+        // 5. Reset scroll
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        // 6. Close mobile menu if open
+        const navToggle = document.getElementById('nav-toggle');
+        const mobileMenu = document.getElementById('nav-links');
+        if (navToggle && navToggle.classList.contains('open')) {
+          navToggle.classList.remove('open');
+          if (mobileMenu) mobileMenu.classList.remove('open');
+        }
+
+        // 7. Refresh animations & canvas
+        if (typeof AOS !== 'undefined' && AOS.refresh) {
+          setTimeout(() => {
+            AOS.refresh();
+          }, 60);
+        }
+
+        // 8. Re-initialize simulation canvas if now visible
+        if (pageKey === 'how-it-works' && typeof resizeCanvas === 'function') {
+          setTimeout(resizeCanvas, 100);
+        }
+      }
+
+      // Make showPage and resolvePageKey global on window immediately
+      window.showPage = showPage;
+      window.resolvePageKey = resolvePageKey;
+
+      // Intercept all local hash links (nav links, CTA buttons, logo)
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            e.preventDefault();
+            const hash = href.replace('#', '');
+            const pageKey = resolvePageKey(hash);
+            showPage(pageKey);
+          }
+        });
+      });
+
+      // Handle direct link entry or browser back/forward buttons
+      window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.replace('#', '') || 'hero';
+        showPage(resolvePageKey(hash));
+      });
+
+      window.addEventListener('popstate', () => {
+        const hash = window.location.hash.replace('#', '') || 'hero';
+        showPage(resolvePageKey(hash));
+      });
+
+      // ── Video & AI Simulation Modal Logic ──────────────────
+      const trackerTypeData = {
+        'fixed': {
+          title: 'Fixed Tilt Solar Panel (Stationary Baseline)',
+          badge: 'Baseline Setup',
+          videoId: 'L_q6LRgKp74',
+          eff: '0% (Baseline Reference)',
+          axis: 'None (Stationary Tilt Angle)',
+          use: 'Residential rooftops & weight-constrained spaces',
+          simSvg: `
+            <div style="text-align: center; width: 100%;">
+              <svg viewBox="0 0 500 240" style="max-width: 440px; width: 100%; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));">
+                <path d="M 50 200 A 200 130 0 0 1 450 200" fill="none" stroke="rgba(251,191,36,0.3)" stroke-width="2" stroke-dasharray="6 6"/>
+                <g>
+                  <circle cx="250" cy="70" r="22" fill="#FBBF24" filter="drop-shadow(0 0 15px #F59E0B)"/>
+                  <circle cx="250" cy="70" r="30" fill="none" stroke="#FBBF24" stroke-width="1.5" opacity="0.4"/>
+                </g>
+                <line x1="30" y1="210" x2="470" y2="210" stroke="#34D399" stroke-width="4"/>
+                <line x1="250" y1="210" x2="250" y2="150" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+                <line x1="220" y1="210" x2="280" y2="210" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>
+                <rect x="170" y="130" width="160" height="22" rx="4" fill="url(#panelGradDark)" stroke="#60A5FA" stroke-width="2" transform="rotate(-20 250 145)"/>
+                <defs>
+                  <linearGradient id="panelGradDark" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1E3A8A"/>
+                    <stop offset="100%" stop-color="#0284C7"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <p style="margin-top: 14px; font-size: 0.9rem; color: #94A3B8; font-weight: 500;">
+                🔒 Fixed position only captures peak direct overhead sun at solar noon, losing valuable morning & evening energy.
+              </p>
+            </div>
+          `
+        },
+        'single': {
+          title: 'Single-Axis Solar Tracker (Daily Rotation)',
+          badge: 'High Yield',
+          videoId: 'Z6yvWbI8wQ0',
+          eff: '+25% to 30% Output',
+          axis: 'East ↔ West (Daily Continuous)',
+          use: 'Large commercial & utility solar farms',
+          simSvg: `
+            <div style="text-align: center; width: 100%;">
+              <svg viewBox="0 0 500 240" style="max-width: 440px; width: 100%; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));">
+                <path d="M 50 200 A 200 130 0 0 1 450 200" fill="none" stroke="rgba(251,191,36,0.3)" stroke-width="2" stroke-dasharray="6 6"/>
+                <circle cx="250" cy="70" r="22" fill="#FBBF24">
+                  <animate attributeName="cx" values="100;250;400;250;100" dur="8s" repeatCount="indefinite" />
+                  <animate attributeName="cy" values="150;70;150;70;150" dur="8s" repeatCount="indefinite" />
+                </circle>
+                <line x1="30" y1="210" x2="470" y2="210" stroke="#34D399" stroke-width="4"/>
+                <line x1="250" y1="210" x2="250" y2="145" stroke="#10B981" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="250" cy="145" r="7" fill="#FBBF24"/>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" values="-35 250 145; 0 250 145; 35 250 145; 0 250 145; -35 250 145" dur="8s" repeatCount="indefinite" />
+                  <rect x="160" y="134" width="180" height="22" rx="4" fill="url(#singleGradModal)" stroke="#34D399" stroke-width="2.5"/>
+                  <circle cx="250" cy="130" r="4" fill="#EF4444"/>
+                </g>
+                <defs>
+                  <linearGradient id="singleGradModal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#065F46"/>
+                    <stop offset="100%" stop-color="#10B981"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <p style="margin-top: 14px; font-size: 0.9rem; color: #34D399; font-weight: 600;">
+                🔄 Automatically tracks the sun East to West, sustaining 90° angle throughout daylight hours.
+              </p>
+            </div>
+          `
+        },
+        'dual': {
+          title: 'Dual-Axis Solar Tracker (Full 3D Tracking)',
+          badge: 'Maximum Yield (Best)',
+          videoId: 'J_GgU77jGkM',
+          eff: '+35% to 40% Output',
+          axis: 'East ↔ West AND North ↔ South (Dual Motor)',
+          use: 'High-latitude & concentrated photovoltaic systems',
+          simSvg: `
+            <div style="text-align: center; width: 100%;">
+              <svg viewBox="0 0 500 240" style="max-width: 440px; width: 100%; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));">
+                <path d="M 50 200 A 200 130 0 0 1 450 200" fill="none" stroke="rgba(251,191,36,0.3)" stroke-width="2" stroke-dasharray="6 6"/>
+                <circle cx="250" cy="60" r="24" fill="#F59E0B">
+                  <animate attributeName="cx" values="120;250;380;250;120" dur="6s" repeatCount="indefinite" />
+                  <animate attributeName="cy" values="130;50;130;50;130" dur="6s" repeatCount="indefinite" />
+                </circle>
+                <line x1="30" y1="210" x2="470" y2="210" stroke="#34D399" stroke-width="4"/>
+                <rect x="236" y="160" width="28" height="50" rx="4" fill="#475569"/>
+                <line x1="250" y1="160" x2="250" y2="135" stroke="#F59E0B" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="250" cy="135" r="9" fill="#FBBF24"/>
+                <circle cx="250" cy="175" r="5" fill="#3B82F6"/>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" values="-40 250 135; 5 250 135; 40 250 135; 0 250 135; -40 250 135" dur="6s" repeatCount="indefinite" />
+                  <rect x="155" y="123" width="190" height="24" rx="5" fill="url(#dualGradModal)" stroke="#F59E0B" stroke-width="2.5"/>
+                  <circle cx="170" cy="135" r="3.5" fill="#EF4444"/>
+                  <circle cx="330" cy="135" r="3.5" fill="#EF4444"/>
+                </g>
+                <defs>
+                  <linearGradient id="dualGradModal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#78350F"/>
+                    <stop offset="50%" stop-color="#D97706"/>
+                    <stop offset="100%" stop-color="#F59E0B"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <p style="margin-top: 14px; font-size: 0.9rem; color: #F59E0B; font-weight: 600;">
+                ☀️ Dual motors adjust for daily solar azimuth + seasonal altitude for maximum energy harvest.
+              </p>
+            </div>
+          `
+        }
+      };
+
+      function openTypeVideo(type) {
+        const data = trackerTypeData[type] || trackerTypeData['single'];
+        const videoModal = document.getElementById('video-modal');
+        const videoModalIframe = document.getElementById('video-modal-iframe');
+        const videoModalTitle = document.getElementById('video-modal-title');
+        const videoModalBadge = document.getElementById('video-modal-badge');
+        const modalStatEff = document.getElementById('modal-stat-eff');
+        const modalStatAxis = document.getElementById('modal-stat-axis');
+        const modalStatUse = document.getElementById('modal-stat-use');
+        const aiSimScreen = document.getElementById('ai-sim-screen');
+
+        if (videoModalTitle) videoModalTitle.textContent = data.title;
+        if (videoModalBadge) videoModalBadge.textContent = data.badge;
+        if (modalStatEff) modalStatEff.textContent = data.eff;
+        if (modalStatAxis) modalStatAxis.textContent = data.axis;
+        if (modalStatUse) modalStatUse.textContent = data.use;
+        if (aiSimScreen) aiSimScreen.innerHTML = data.simSvg;
+
+        if (videoModalIframe && data.videoId) {
+          videoModalIframe.src = `https://www.youtube-nocookie.com/embed/${data.videoId}?autoplay=1&rel=0`;
+        }
+
+        switchModalTab('video');
+
+        if (videoModal) {
+          videoModal.classList.add('active');
+        }
+      }
+
+      function closeVideoModal() {
+        const videoModal = document.getElementById('video-modal');
+        const videoModalIframe = document.getElementById('video-modal-iframe');
+        if (videoModal) {
+          videoModal.classList.remove('active');
+        }
+        if (videoModalIframe) {
+          videoModalIframe.src = '';
+        }
+      }
+
+      function switchModalTab(tab) {
+        const videoView = document.getElementById('modal-video-view');
+        const simView = document.getElementById('modal-sim-view');
+        const tabVideo = document.getElementById('v-tab-video');
+        const tabSim = document.getElementById('v-tab-sim');
+
+        if (tab === 'video') {
+          if (videoView) videoView.classList.add('active');
+          if (simView) simView.classList.remove('active');
+          if (tabVideo) tabVideo.classList.add('active');
+          if (tabSim) tabSim.classList.remove('active');
+        } else {
+          if (simView) simView.classList.add('active');
+          if (videoView) videoView.classList.remove('active');
+          if (tabSim) tabSim.classList.add('active');
+          if (tabVideo) tabVideo.classList.remove('active');
+        }
+      }
+
+      // Attach functions to window scope for global accessibility
+      window.openTypeVideo = openTypeVideo;
+      window.closeVideoModal = closeVideoModal;
+      window.switchModalTab = switchModalTab;
+
+      // Event listener backups
+      document.querySelectorAll('.type-card, .type-video-btn').forEach(elem => {
+        elem.addEventListener('click', (e) => {
+          const type = elem.getAttribute('data-type');
+          if (type) {
+            e.stopPropagation();
+            openTypeVideo(type);
+          }
+        });
+      });
+
+      // ── Voice Explainer / Robotic Audio Tour Logic (Web Speech & Audio API) ──
+      const audioTourTexts = {
+        'hero': "SolarBot online. Welcome to SolarTrack, an Environmental Studies project on Smart Solar Tracking Systems. Unlike stationary solar panels, our intelligent tracking system uses Light Dependent Resistors and servo motors to follow the sun's trajectory from dawn to dusk. This active alignment increases clean energy output by up to 40 percent while requiring 30 percent less land.",
+        'how-it-works': "SolarBot telemetry analysis. The solar tracking system operates in three automated stages: Sense, Decide, and Actuate. First, quadrant LDR sensors detect sunlight intensity. Second, an Arduino microcontroller compares differential voltages. Third, high-torque servo motors rotate the panel to maintain a perpendicular 90-degree angle to incoming solar radiation.",
+        'types': "SolarBot system comparison. Solar trackers are categorized by their degrees of freedom. Fixed panels have zero movement and serve as our baseline. Single-axis trackers rotate daily from East to West, boosting efficiency by 25 to 30 percent. Dual-axis trackers adjust for both daily rotation and seasonal altitude shifts, yielding the maximum 35 to 40 percent efficiency gain.",
+        'impact': "SolarBot environmental assessment. Smart solar tracking accelerates carbon reduction and sustainability. Generating 40 percent more electricity per panel significantly accelerates lifecycle carbon offset payback, prevents thousands of kilograms of coal combustion annually, and provides a balanced morning-to-evening power curve that stabilizes electric grids.",
+        'agrivoltaics': "SolarBot agricultural report. Agrivoltaics is the dual-use practice of combining agricultural crops with solar tracking. In regions like Maharashtra, India, smart trackers tilt dynamically to provide cooling shade for shade-tolerant crops like onions and tomatoes, reducing soil evaporation by 30 percent while generating clean electricity to power farm irrigation pumps."
+      };
+
+      let currentPlayingSection = null;
+      let robotAudioCtx = null;
+
+      function playRobotChirp(type = 'start') {
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          if (!robotAudioCtx) robotAudioCtx = new AudioContext();
+          if (robotAudioCtx.state === 'suspended') robotAudioCtx.resume();
+
+          const now = robotAudioCtx.currentTime;
+          const osc = robotAudioCtx.createOscillator();
+          const gain = robotAudioCtx.createGain();
+          osc.type = 'sawtooth';
+
+          if (type === 'start') {
+            // Futuristic robot chirp up
+            osc.frequency.setValueAtTime(600, now);
+            osc.frequency.exponentialRampToValueAtTime(1200, now + 0.08);
+            osc.frequency.exponentialRampToValueAtTime(1800, now + 0.16);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.connect(gain);
+            gain.connect(robotAudioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.22);
+          } else {
+            // Power down chirp
+            osc.frequency.setValueAtTime(1400, now);
+            osc.frequency.exponentialRampToValueAtTime(450, now + 0.15);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.connect(gain);
+            gain.connect(robotAudioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.18);
+          }
+        } catch (e) {}
+      }
+
+      function stopVoiceSummary() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        if (currentPlayingSection) {
+          playRobotChirp('stop');
+        }
+        document.querySelectorAll('.voice-tour-badge').forEach(badge => {
+          badge.classList.remove('playing');
+        });
+        currentPlayingSection = null;
+        if (typeof setBotState === 'function') setBotState('idle');
+      }
+
+      function playVoiceSummary(sectionKey) {
+        if (!('speechSynthesis' in window)) {
+          alert("Web Speech API is not supported in your browser.");
+          return;
+        }
+
+        const badge = document.getElementById(`voice-badge-${sectionKey}`);
+
+        // If clicked while already playing this section, stop it
+        if (currentPlayingSection === sectionKey && window.speechSynthesis.speaking) {
+          stopVoiceSummary();
+          return;
+        }
+
+        // Cancel previous speech
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.voice-tour-badge').forEach(b => b.classList.remove('playing'));
+
+        const text = audioTourTexts[sectionKey];
+        if (!text) return;
+
+        playRobotChirp('start');
+        if (typeof setBotState === 'function') setBotState('speaking');
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        // Robotic speech modulation parameters
+        utterance.rate = 0.95;
+        utterance.pitch = 0.65; // Robotic modulated pitch
+        utterance.lang = 'en-US';
+
+        // Select voice: Prioritize robotic synth voices (Zarvox, Trinoids, Fred) or clear English voice
+        const voices = window.speechSynthesis.getVoices();
+        const robotVoice = voices.find(v => 
+          v.name.toLowerCase().includes('zarvox') || 
+          v.name.toLowerCase().includes('trinoids') ||
+          v.name.toLowerCase().includes('fred') ||
+          v.name.toLowerCase().includes('robot') ||
+          (v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Daniel') || v.name.includes('Alex') || v.name.includes('Samantha')))
+        );
+
+        if (robotVoice) {
+          utterance.voice = robotVoice;
+          if (robotVoice.name.toLowerCase().includes('zarvox')) {
+            utterance.pitch = 1.0;
+            utterance.rate = 1.0;
+          }
+        }
+
+        utterance.onstart = () => {
+          currentPlayingSection = sectionKey;
+          if (badge) badge.classList.add('playing');
+          if (typeof setBotState === 'function') setBotState('speaking');
+        };
+
+        utterance.onend = () => {
+          playRobotChirp('stop');
+          document.querySelectorAll('.voice-tour-badge').forEach(b => b.classList.remove('playing'));
+          currentPlayingSection = null;
+          if (typeof setBotState === 'function') setBotState('idle');
+        };
+
+        utterance.onerror = () => {
+          document.querySelectorAll('.voice-tour-badge').forEach(b => b.classList.remove('playing'));
+          currentPlayingSection = null;
+          if (typeof setBotState === 'function') setBotState('idle');
+        };
+
+        // Small delay after robot start chirp
+        setTimeout(() => {
+          window.speechSynthesis.speak(utterance);
+        }, 150);
+      }
+      window.playVoiceSummary = playVoiceSummary;
+      window.stopVoiceSummary = stopVoiceSummary;
+
+      // Stop audio tour on tab switch
+      const originalShowPage = window.showPage;
+      window.showPage = function(pageKey) {
+        stopVoiceSummary();
+        if (typeof originalShowPage === 'function') originalShowPage(pageKey);
+      };
+
+      // Initial load
+      const initialHash = window.location.hash.replace('#', '') || 'hero';
+      showPage(resolvePageKey(initialHash));
+    });
+  </script>
+</body>
+</html>
